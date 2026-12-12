@@ -20,7 +20,58 @@
 
 </div>
 
-### Tải xuống & Cách dùng
+### Hướng dẫn sử dụng
+
+<div align="left">
+
+<table>
+  <thead>
+    <tr><th align="left">Bước 1 — Ở giao diện muốn dịch, ấn tổ hợp phím tắt</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><img src="./screenshots/step-1.png" alt="Bước 1 — Ấn tổ hợp phím tắt" width="100%"/></td></tr>
+  </tbody>
+</table>
+
+<table>
+  <thead>
+    <tr><th align="left">Bước 2 — Màn hình hiện lớp phủ chờ chọn vùng dịch</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><img src="./screenshots/step-2.png" alt="Bước 2 — Lớp phủ chờ chọn vùng dịch" width="100%"/></td></tr>
+  </tbody>
+</table>
+
+<table>
+  <thead>
+    <tr><th align="left">Bước 3 — Sử dụng chuột để kéo chọn khu vực muốn dịch</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><img src="./screenshots/step-3.png" alt="Bước 3 — Kéo chọn khu vực muốn dịch" width="100%"/></td></tr>
+  </tbody>
+</table>
+
+<table>
+  <thead>
+    <tr><th align="left">Bước 4 — Chờ vài giây để dịch</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><img src="./screenshots/step-4.png" alt="Bước 4 — Đang dịch" width="100%"/></td></tr>
+  </tbody>
+</table>
+
+<table>
+  <thead>
+    <tr><th align="left">Bước 5 — Hoàn thành</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><img src="./screenshots/step-5.png" alt="Bước 5 — Hoàn thành" width="100%"/></td></tr>
+  </tbody>
+</table>
+
+</div>
+
+### Tải xuống
 
 Tải bản mới nhất tại **[GitHub Releases](https://github.com/maxleverup/quick-lens-translate/releases/tag/v1.0.0)**:
 
@@ -30,10 +81,6 @@ Tải bản mới nhất tại **[GitHub Releases](https://github.com/maxleverup
 -   **Bản Portable:** [`QuickLensTranslate-Portable.zip`](https://github.com/maxleverup/quick-lens-translate/releases/download/v1.0.0/QuickLensTranslate-Portable.zip) (`410.2 KB`)
 
 Yêu cầu Windows 10/11 (x64) và [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/8.0).
-
-1. Mở **QuickLensTranslate** (app chạy sẵn ở khay hệ thống).
-2. Nhấn `Ctrl+Shift+Q` (hoặc bấm icon dưới khay hệ thống / lối tắt đã ghim) rồi kéo vùng cần dịch.
-3. Nhấn `Esc` hoặc bấm ra ngoài để đóng.
 
 </div>
 

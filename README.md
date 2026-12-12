@@ -20,7 +20,58 @@
 
 </div>
 
-### Download & Usage
+### How to Use
+
+<div align="left">
+
+<table>
+  <thead>
+    <tr><th align="left">Step 1 — On the screen you want to translate, press the shortcut key</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><img src="./docs/screenshots/step-1.png" alt="Step 1 — Press the shortcut key" width="100%"/></td></tr>
+  </tbody>
+</table>
+
+<table>
+  <thead>
+    <tr><th align="left">Step 2 — The screen dims with an overlay ready for region selection</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><img src="./docs/screenshots/step-2.png" alt="Step 2 — Region selection overlay" width="100%"/></td></tr>
+  </tbody>
+</table>
+
+<table>
+  <thead>
+    <tr><th align="left">Step 3 — Drag with your mouse to select the area to translate</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><img src="./docs/screenshots/step-3.png" alt="Step 3 — Drag to select region" width="100%"/></td></tr>
+  </tbody>
+</table>
+
+<table>
+  <thead>
+    <tr><th align="left">Step 4 — Wait a couple of seconds for translation</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><img src="./docs/screenshots/step-4.png" alt="Step 4 — Translating" width="100%"/></td></tr>
+  </tbody>
+</table>
+
+<table>
+  <thead>
+    <tr><th align="left">Step 5 — Done</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><img src="./docs/screenshots/step-5.png" alt="Step 5 — Done" width="100%"/></td></tr>
+  </tbody>
+</table>
+
+</div>
+
+### Download
 
 Get the latest build from **[GitHub Releases](https://github.com/maxleverup/quick-lens-translate/releases/tag/v1.0.0)**:
 
@@ -30,10 +81,6 @@ Get the latest build from **[GitHub Releases](https://github.com/maxleverup/quic
 -   **Portable:** [`QuickLensTranslate-Portable.zip`](https://github.com/maxleverup/quick-lens-translate/releases/download/v1.0.0/QuickLensTranslate-Portable.zip) (`410.2 KB`)
 
 Requires Windows 10/11 (x64) and [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/8.0).
-
-1. Run **QuickLensTranslate** (it stays in the system tray).
-2. Press `Ctrl+Shift+Q` (or click the tray icon / pinned shortcut) and drag a region.
-3. Press `Esc` or click outside to close.
 
 </div>
 
