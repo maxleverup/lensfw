@@ -7,8 +7,10 @@
 
 [English](../README.md) · **Tiếng Việt**
 
-**Phần mềm dịch màn hình chỉ với... 0.2 MB!**  
-*Nhẹ hơn cả một tấm ảnh meme gửi qua Zalo, ăn ít RAM hơn một tab trình duyệt trống.*
+**Dịch chữ ngay trên màn hình Windows với bộ cài chỉ 0,2 MB.**
+
+*Hình nền máy tính của tôi nặng gấp 27,4 lần bộ cài lensFW.*<br>
+*Tám cây nấm. Chẳng cây nào biết nói tiếng Hàn.*
 
 ![Windows 10/11](https://img.shields.io/badge/windows-10%20%7C%2011%20x64-0078d4) [![Release v1.0.0](https://img.shields.io/badge/release-v1.0.0-brightgreen)](https://github.com/maxleverup/lensfw/releases/tag/v1.0.0) [![Setup Size](https://img.shields.io/badge/setup-210.0%20KB-0ea5e9)](https://github.com/maxleverup/lensfw/releases/tag/v1.0.0) [![License: All Rights Reserved](https://img.shields.io/badge/license-All%20Rights%20Reserved-red)](../LICENSE) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Ủng%20hộ-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/maxleverup2)
 
@@ -21,6 +23,43 @@
 -   **Hơn 100 ngôn ngữ nguồn:** tự nhận diện ngôn ngữ và dịch sang Tiếng Việt, Anh, Nhật, Trung, Hàn, v.v.
 -   **Thanh điều khiển gọn nhẹ:** đổi ngôn ngữ dịch tại chỗ, bật/tắt **Gốc / Dịch** (`Space`) hoặc **Chép** chữ (`Ctrl+C`).
 -   **Hỗ trợ 2 ngôn ngữ:** chuyển đổi giao diện giữa **English** và **Tiếng Việt** ngay trong menu khay hệ thống.
+
+</div>
+
+### Ba tình huống sử dụng lensFW
+
+<div align="left">
+
+| Nội dung trên màn hình | Vùng cần chọn | Bản gốc | Bản dịch tiếng Việt |
+| --- | --- | --- | --- |
+| Tiểu thuyết tiếng Trung trên Firefox | Đoạn văn đang đọc | 空气很清新。 | Không khí rất trong lành. |
+| Truyện tranh tiếng Hàn trên Kotatsu | Lời thoại nằm trong khung tranh | 알았어! | được rồi! |
+| Video tiếng Anh trên TikTokPure | Tạm dừng video rồi khoanh dòng chữ trên khung hình | I don't know. | Tôi không biết. |
+
+</div>
+
+### Tốc độ dịch và mức dùng tài nguyên
+
+<div align="left">
+
+**3,95 giây** để dịch cả ba ví dụ trên sang tiếng Việt trong một lần thử. Ảnh đầu vào là một tệp PNG kích thước 2256 × 404 pixel, ghép từ ba vùng màn hình.
+
+| Chỉ số | Kết quả |
+| --- | ---: |
+| Thời gian từ lúc chạy lệnh đến khi có ảnh PNG kết quả | 3,95 giây |
+| CPU trung bình của tiến trình thử | 0,1% |
+| RAM đỉnh của tiến trình thử (working set) | 20,9 MiB |
+
+Máy thử dùng Intel Xeon E5-2667 v2 đời 2013, RAM DDR3 và card đồ họa Radeon RX 5500 XT.
+
+<details>
+<summary>Cách đo</summary>
+
+Chúng tôi chạy lệnh `lensFW.exe --test-image` một lần khi ứng dụng đã mở ở khay hệ thống. Đồng hồ bắt đầu lúc chạy lệnh và dừng khi có ảnh PNG đã dịch. Thời gian từ lúc thả chuột đến khi bản dịch hiện trên màn hình có thể khác.
+
+Chúng tôi lấy 113 mẫu của riêng tiến trình thử. Mức dùng CPU trung bình được tính bằng thời gian CPU của tiến trình chia cho thời gian đo và chia tiếp cho 16 luồng xử lý. RAM đỉnh là mức bộ nhớ vật lý cao nhất ghi nhận được trong các mẫu. Cả hai chỉ số đều loại trừ ứng dụng chạy ở khay hệ thống và các tiến trình khác. Kết quả có thể thay đổi tùy ảnh, cấu hình máy và kết nối mạng.
+
+</details>
 
 </div>
 
