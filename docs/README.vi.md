@@ -9,8 +9,7 @@
 
 **Dịch chữ ngay trên màn hình Windows với bộ cài chỉ 0,2 MB.**
 
-*Hình nền máy tính của tôi nặng gấp 27,4 lần bộ cài lensFW.*<br>
-*Tám cây nấm. Chẳng cây nào biết nói tiếng Hàn.*
+*Nhẹ hơn hầu hết mọi bức ảnh trên thế giới, và vẫn có thể dịch toàn bộ chữ trong chúng.*
 
 ![Windows 10/11](https://img.shields.io/badge/windows-10%20%7C%2011%20x64-0078d4) [![Release v1.0.0](https://img.shields.io/badge/release-v1.0.0-brightgreen)](https://github.com/maxleverup/lensfw/releases/tag/v1.0.0) [![Setup Size](https://img.shields.io/badge/setup-210.0%20KB-0ea5e9)](https://github.com/maxleverup/lensfw/releases/tag/v1.0.0) [![License: All Rights Reserved](https://img.shields.io/badge/license-All%20Rights%20Reserved-red)](../LICENSE) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Ủng%20hộ-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/maxleverup2)
 
