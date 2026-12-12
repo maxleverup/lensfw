@@ -26,15 +26,14 @@
 
 </div>
 
-### Three ways to use lensFW
+### When to use lensFW
 
 <div align="left">
 
-| On screen | What to select | Original | Vietnamese translation |
-| --- | --- | --- | --- |
-| Chinese novel in Firefox | A passage on the page | 空气很清新。 | Không khí rất trong lành. |
-| Korean comic in Kotatsu | A speech bubble drawn into the panel | 알았어! | được rồi! |
-| English video in TikTokPure | Pause the video and select the on-screen caption | I don't know. | Tôi không biết. |
+- **Watching a video?** Pause on a word or phrase you don’t understand and select it to see the translation.
+- **Playing a game?** Select the subtitles to find out what a character just said.
+- **Stuck on a short passage in an unfamiliar language?** Select just the lines you need, even if you can’t copy the text.
+- **Or just reading for fun?** Translate a speech bubble in a comic or a paragraph in a novel without leaving the page.
 
 </div>
 
@@ -42,7 +41,7 @@
 
 <div align="left">
 
-**3.95 seconds** to translate all three examples into Vietnamese in a single run. The input was one 2256 × 404 PNG combining the three screen regions.
+In one test, lensFW took **3.95 seconds** to translate a Chinese novel excerpt, a Korean comic panel and an English video caption into Vietnamese. We combined the three screen regions into one 2256 × 404 PNG.
 
 | Measurement | Result |
 | --- | ---: |
@@ -54,6 +53,12 @@ The test PC ran an Intel Xeon E5-2667 v2 (2013), DDR3 memory and a Radeon RX 550
 
 <details>
 <summary>How we measured it</summary>
+
+| Source | Original text | Vietnamese translation |
+| --- | --- | --- |
+| Novel in Firefox | 空气很清新。 | Không khí rất trong lành. |
+| Comic in Kotatsu | 알았어! | được rồi! |
+| Paused video in TikTokPure | I don't know. | Tôi không biết. |
 
 We timed one `lensFW.exe --test-image` run with the tray app already running. The timer started at command launch and stopped when the translated PNG was available. This measures file processing. The delay from mouse release to the on-screen result can differ.
 

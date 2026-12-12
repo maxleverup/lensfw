@@ -26,15 +26,14 @@
 
 </div>
 
-### Ba tình huống sử dụng lensFW
+### Khi nào bạn cần lensFW?
 
 <div align="left">
 
-| Nội dung trên màn hình | Vùng cần chọn | Bản gốc | Bản dịch tiếng Việt |
-| --- | --- | --- | --- |
-| Tiểu thuyết tiếng Trung trên Firefox | Đoạn văn đang đọc | 空气很清新。 | Không khí rất trong lành. |
-| Truyện tranh tiếng Hàn trên Kotatsu | Lời thoại nằm trong khung tranh | 알았어! | được rồi! |
-| Video tiếng Anh trên TikTokPure | Tạm dừng video rồi khoanh dòng chữ trên khung hình | I don't know. | Tôi không biết. |
+- **Khi xem video mà không hiểu dòng chữ trên màn hình.** Tạm dừng video rồi khoanh dòng chữ đó để xem bản dịch.
+- **Khi chơi game mà không hiểu phụ đề.** Khoanh phần phụ đề để biết nhân vật vừa nói gì.
+- **Khi gặp một đoạn văn ngắn bằng ngôn ngữ bạn không biết.** Chỉ cần khoanh vài dòng muốn đọc, kể cả khi bạn không thể sao chép văn bản.
+- **Hay đơn giản là khi đọc truyện tranh và tiểu thuyết.** Dịch lời thoại trong khung tranh hoặc một đoạn văn ngay trên trang đang đọc.
 
 </div>
 
@@ -42,7 +41,7 @@
 
 <div align="left">
 
-**3,95 giây** để dịch cả ba ví dụ trên sang tiếng Việt trong một lần thử. Ảnh đầu vào là một tệp PNG kích thước 2256 × 404 pixel, ghép từ ba vùng màn hình.
+Trong một lần thử, lensFW mất **3,95 giây** để dịch một đoạn tiểu thuyết tiếng Trung, một khung truyện tranh tiếng Hàn và một dòng chữ tiếng Anh trên video sang tiếng Việt. Chúng tôi ghép ba vùng màn hình này vào một ảnh PNG kích thước 2256 × 404 pixel.
 
 | Chỉ số | Kết quả |
 | --- | ---: |
@@ -54,6 +53,12 @@ Máy thử dùng Intel Xeon E5-2667 v2 đời 2013, RAM DDR3 và card đồ họ
 
 <details>
 <summary>Cách đo</summary>
+
+| Nguồn | Bản gốc | Bản dịch tiếng Việt |
+| --- | --- | --- |
+| Tiểu thuyết trên Firefox | 空气很清新。 | Không khí rất trong lành. |
+| Truyện tranh trên Kotatsu | 알았어! | được rồi! |
+| Video tạm dừng trên TikTokPure | I don't know. | Tôi không biết. |
 
 Chúng tôi chạy lệnh `lensFW.exe --test-image` một lần khi ứng dụng đã mở ở khay hệ thống. Đồng hồ bắt đầu lúc chạy lệnh và dừng khi có ảnh PNG đã dịch. Thời gian từ lúc thả chuột đến khi bản dịch hiện trên màn hình có thể khác.
 
