@@ -4,7 +4,8 @@
 
 [English](../README.md) · **Tiếng Việt**
 
-**Tiện ích dịch vùng màn hình siêu nhẹ cho Windows, phủ trực tiếp bản dịch 1:1 ngay lên chữ gốc.**
+**Phần mềm dịch màn hình chỉ với... 0.25 MB!**  
+*Nhẹ hơn cả một tấm ảnh meme gửi qua Zalo, ăn ít RAM hơn một tab trình duyệt trống, mà vẫn phủ thẳng bản dịch Google Lens 1:1 đè lên chữ gốc — không cần cài thêm .NET.*
 
 ![Windows 10/11](https://img.shields.io/badge/windows-10%20%7C%2011%20x64-0078d4) [![Release v1.0.0](https://img.shields.io/badge/release-v1.0.0-brightgreen)](https://github.com/maxleverup/quick-lens-translate/releases/tag/v1.0.0) [![Setup Size](https://img.shields.io/badge/setup-257.5%20KB-0ea5e9)](https://github.com/maxleverup/quick-lens-translate/releases/tag/v1.0.0) [![License: All Rights Reserved](https://img.shields.io/badge/license-All%20Rights%20Reserved-red)](../LICENSE) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Ủng%20hộ-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/maxleverup2)
 
