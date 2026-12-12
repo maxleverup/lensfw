@@ -18,7 +18,7 @@
 
 <div align="left">
 
--   **In-Place Translation:** drag any region on your screen to translate and overwrite text directly in place — no Google Translate webpage popping up.
+-   **In-Place Translation:** drag any region on your screen to translate and overwrite text directly in place.
 -   **1-Click Trigger & Hotkeys:** launch from the system tray, a pinned shortcut, or customizable global hotkeys (`Ctrl+Shift+E` default, selectable `Ctrl+Shift+Q / W / E / R`).
 -   **100+ Source Languages:** auto-detects source text and translates to Vietnamese, English, Japanese, Chinese, Korean, and more.
 -   **Clean Action Bar:** switch target language on the spot, toggle **Original / Translated** (`Space`), or **Copy** extracted text (`Ctrl+C`).

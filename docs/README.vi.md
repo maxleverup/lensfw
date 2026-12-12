@@ -18,7 +18,7 @@
 
 <div align="left">
 
--   **Dịch đè tại chỗ 1:1:** kéo chọn vùng bất kỳ để dịch và đè chữ ngay trên màn hình — không bật trang web Google Dịch.
+-   **Dịch đè tại chỗ 1:1:** kéo chọn vùng bất kỳ để dịch và đè chữ ngay trên màn hình.
 -   **Kích hoạt nhanh:** mở từ khay hệ thống, icon ghim Taskbar hoặc chọn phím tắt toàn cục (mặc định `Ctrl+Shift+E`, tùy chọn `Ctrl+Shift+Q / W / E / R`).
 -   **Hơn 100 ngôn ngữ nguồn:** tự nhận diện ngôn ngữ và dịch sang Tiếng Việt, Anh, Nhật, Trung, Hàn, v.v.
 -   **Thanh điều khiển gọn nhẹ:** đổi ngôn ngữ dịch tại chỗ, bật/tắt **Gốc / Dịch** (`Space`) hoặc **Chép** chữ (`Ctrl+C`).
