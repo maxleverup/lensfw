@@ -1,6 +1,7 @@
 # .gitignore — QuickLensTranslate
 bin/
 obj/
+rust/target/
 .vs/
 *.user
 

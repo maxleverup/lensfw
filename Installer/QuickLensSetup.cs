@@ -124,30 +124,6 @@ namespace QuickLensTranslateSetup
             return opts;
         }
 
-        internal static bool HasDotNet8DesktopRuntime()
-        {
-            string[] candidates = new string[]
-            {
-                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "dotnet", "shared", "Microsoft.WindowsDesktop.App"),
-                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86), "dotnet", "shared", "Microsoft.WindowsDesktop.App")
-            };
-
-            for (int i = 0; i < candidates.Length; i++)
-            {
-                string dir = candidates[i];
-                if (!Directory.Exists(dir)) continue;
-                try
-                {
-                    string[] versions = Directory.GetDirectories(dir, "8.*");
-                    if (versions.Length > 0) return true;
-                }
-                catch
-                {
-                }
-            }
-            return false;
-        }
-
         internal static void StopRunningProcesses()
         {
             string[] names = new string[] { "QuickLensTranslate", "QuickLensTrigger" };
@@ -252,6 +228,9 @@ namespace QuickLensTranslateSetup
                 }
             }
 
+            if (report != null) report(72, "Cleaning legacy files...");
+            CleanupLegacyDotNetFiles(installDir);
+
             if (report != null) report(76, "Creating uninstaller...");
             string selfExe = asm.Location;
             string uninstallExe = Path.Combine(installDir, "Uninstall.exe");
@@ -261,7 +240,6 @@ namespace QuickLensTranslateSetup
                 totalBytes += new FileInfo(uninstallExe).Length;
             }
 
-            string triggerExe = Path.Combine(installDir, "QuickLensTrigger.exe");
             string mainExe = Path.Combine(installDir, "QuickLensTranslate.exe");
 
             if (report != null) report(85, "Creating shortcuts...");
@@ -270,7 +248,7 @@ namespace QuickLensTranslateSetup
                 string desktopLnk = Path.Combine(
                     Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),
                     "QuickLensTranslate.lnk");
-                CreateShortcut(desktopLnk, triggerExe, mainExe + ",0", installDir, "In-place screen region translator (Google Lens)");
+                CreateShortcut(desktopLnk, mainExe, mainExe + ",0", installDir, "In-place screen region translator (Google Lens)");
             }
 
             if (opts.CreateStartMenuShortcut)
@@ -278,7 +256,7 @@ namespace QuickLensTranslateSetup
                 string startMenuLnk = Path.Combine(
                     Environment.GetFolderPath(Environment.SpecialFolder.Programs),
                     "QuickLensTranslate.lnk");
-                CreateShortcut(startMenuLnk, triggerExe, mainExe + ",0", installDir, "In-place screen region translator (Google Lens)");
+                CreateShortcut(startMenuLnk, mainExe, mainExe + ",0", installDir, "In-place screen region translator (Google Lens)");
             }
 
             if (!opts.NoRegistry)
@@ -508,6 +486,46 @@ namespace QuickLensTranslateSetup
             {
                 if (shortcut != null && Marshal.IsComObject(shortcut)) Marshal.FinalReleaseComObject(shortcut);
                 if (shell != null && Marshal.IsComObject(shell)) Marshal.FinalReleaseComObject(shell);
+            }
+        }
+
+        private static void CleanupLegacyDotNetFiles(string installDir)
+        {
+            string[] legacyFiles = new string[]
+            {
+                "QuickLensTranslate.dll",
+                "QuickLensTranslate.deps.json",
+                "QuickLensTranslate.runtimeconfig.json",
+                "QuickLensTrigger.exe",
+                "Microsoft.Web.WebView2.Core.dll",
+                Path.Combine("runtimes", "win-x64", "native", "WebView2Loader.dll")
+            };
+            for (int i = 0; i < legacyFiles.Length; i++)
+            {
+                try
+                {
+                    string path = Path.Combine(installDir, legacyFiles[i]);
+                    if (File.Exists(path)) File.Delete(path);
+                }
+                catch { }
+            }
+            string[] legacyDirs = new string[]
+            {
+                Path.Combine("runtimes", "win-x64", "native"),
+                Path.Combine("runtimes", "win-x64"),
+                "runtimes"
+            };
+            for (int i = 0; i < legacyDirs.Length; i++)
+            {
+                try
+                {
+                    string dir = Path.Combine(installDir, legacyDirs[i]);
+                    if (Directory.Exists(dir) && Directory.GetFileSystemEntries(dir).Length == 0)
+                    {
+                        Directory.Delete(dir);
+                    }
+                }
+                catch { }
             }
         }
 
@@ -761,30 +779,6 @@ namespace QuickLensTranslateSetup
                 {
                     Close();
                     return;
-                }
-
-                if (!HasDotNet8DesktopRuntime())
-                {
-                    DialogResult res = MessageBox.Show(
-                        ".NET 8 Desktop Runtime (x64) was not detected on this PC. Would you like to open the Microsoft download page?\n\n(Yes: open download page and continue, No: install anyway, Cancel: abort)",
-                        AppName,
-                        MessageBoxButtons.YesNoCancel,
-                        MessageBoxIcon.Warning);
-                    if (res == DialogResult.Cancel) return;
-                    if (res == DialogResult.Yes)
-                    {
-                        try
-                        {
-                            ProcessStartInfo psi = new ProcessStartInfo("https://dotnet.microsoft.com/en-us/download/dotnet/8.0")
-                            {
-                                UseShellExecute = true
-                            };
-                            using (Process p = Process.Start(psi))
-                            {
-                            }
-                        }
-                        catch { }
-                    }
                 }
 
                 _opts.InstallDir = _dirBox.Text;

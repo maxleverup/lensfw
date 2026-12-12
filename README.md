@@ -6,7 +6,7 @@
 
 **One-click Windows screen translator that overlays Google Lens translations 1:1 right over your screen.**
 
-![Windows 10/11](https://img.shields.io/badge/windows-10%20%7C%2011%20x64-0078d4) [![Release v1.0.0](https://img.shields.io/badge/release-v1.0.0-brightgreen)](https://github.com/maxleverup/quick-lens-translate/releases/tag/v1.0.0) [![Setup Size](https://img.shields.io/badge/setup-347.0%20KB-0ea5e9)](https://github.com/maxleverup/quick-lens-translate/releases/tag/v1.0.0) [![License: All Rights Reserved](https://img.shields.io/badge/license-All%20Rights%20Reserved-red)](./LICENSE) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20me-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/maxleverup2)
+![Windows 10/11](https://img.shields.io/badge/windows-10%20%7C%2011%20x64-0078d4) [![Release v1.0.0](https://img.shields.io/badge/release-v1.0.0-brightgreen)](https://github.com/maxleverup/quick-lens-translate/releases/tag/v1.0.0) [![Setup Size](https://img.shields.io/badge/setup-257.5%20KB-0ea5e9)](https://github.com/maxleverup/quick-lens-translate/releases/tag/v1.0.0) [![License: All Rights Reserved](https://img.shields.io/badge/license-All%20Rights%20Reserved-red)](./LICENSE) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20me-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/maxleverup2)
 
 ### Features
 
@@ -77,10 +77,10 @@ Get the latest build from **[GitHub Releases](https://github.com/maxleverup/quic
 
 <div align="left">
 
--   **Installer:** [`QuickLensTranslate-Setup.exe`](https://github.com/maxleverup/quick-lens-translate/releases/download/v1.0.0/QuickLensTranslate-Setup.exe) (`347.0 KB`)
--   **Portable:** [`QuickLensTranslate-Portable.zip`](https://github.com/maxleverup/quick-lens-translate/releases/download/v1.0.0/QuickLensTranslate-Portable.zip) (`410.4 KB`)
+-   **Installer:** [`QuickLensTranslate-Setup.exe`](https://github.com/maxleverup/quick-lens-translate/releases/download/v1.0.0/QuickLensTranslate-Setup.exe) (`257.5 KB`)
+-   **Portable:** [`QuickLensTranslate-Portable.zip`](https://github.com/maxleverup/quick-lens-translate/releases/download/v1.0.0/QuickLensTranslate-Portable.zip) (`233.5 KB`)
 
-Requires Windows 10/11 (x64) and [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/8.0).
+Requires Windows 10/11 (x64) with built-in Microsoft Edge WebView2 — no .NET runtime required.
 
 </div>
 
