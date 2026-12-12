@@ -28,11 +28,25 @@
 
 <div align="left">
 
-1. **Bước 1** — Ở giao diện muốn dịch, ấn tổ hợp phím tắt (`Ctrl+Shift+E`).
-2. **Bước 2** — Màn hình hiện lớp phủ chờ chọn vùng dịch.
-3. **Bước 3** — Sử dụng chuột để kéo chọn khu vực muốn dịch.
-4. **Bước 4** — Chờ vài giây để dịch.
-5. **Bước 5** — Hoàn thành.
+1. **Mở chế độ chọn vùng.** Khi nội dung cần dịch đã hiện trên màn hình, nhấn <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>E</kbd>.
+
+   ![Thông báo giờ tàu bằng tiếng Anh và phím tắt mặc định Ctrl + Shift + E của lensFW](./screenshots/step-1.png)
+
+2. **Chọn ngôn ngữ đích.** Khi màn hình tối lại, chọn ngôn ngữ trên thanh công cụ phía trên. Trong ví dụ này, chọn **VI** để dịch sang tiếng Việt.
+
+   ![Thanh ngôn ngữ của lensFW với nút VI được chọn phía trên thông báo giờ tàu](./screenshots/step-2.png)
+
+3. **Khoanh vùng cần dịch.** Kéo chuột để bao trọn hai câu thông báo rồi thả chuột.
+
+   ![Khung chọn bao quanh hai câu thông báo, không bao gồm số sân ga](./screenshots/step-3.png)
+
+4. **Chờ bản dịch.** Dòng chữ **Translating…** hiện trong vùng đã chọn khi lensFW đang dịch.
+
+   ![Trạng thái đang dịch ở giữa vùng đã chọn](./screenshots/step-4.png)
+
+5. **Đọc bản dịch ngay tại chỗ.** Nhấn <kbd>Space</kbd> để chuyển qua lại giữa bản gốc và bản dịch.
+
+   ![Thông báo giờ tàu đã được dịch sang tiếng Việt, bên dưới có nút Original và Copy](./screenshots/step-5.png)
 
 </div>
 

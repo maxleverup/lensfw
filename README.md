@@ -28,11 +28,25 @@
 
 <div align="left">
 
-1. **Step 1** — On the screen you want to translate, press the shortcut key (`Ctrl+Shift+E`).
-2. **Step 2** — The screen dims with an overlay ready for region selection.
-3. **Step 3** — Drag with your mouse to select the area to translate.
-4. **Step 4** — Wait a couple of seconds for translation.
-5. **Step 5** — Done.
+1. **Open the screen selector.** With the text you want to translate on screen, press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>E</kbd>.
+
+   ![English train notice with the default lensFW shortcut Ctrl + Shift + E](./docs/screenshots/step-1.png)
+
+2. **Choose the target language.** When the screen dims, select a language on the top bar. This example uses **VI** for Vietnamese.
+
+   ![Vietnamese selected on the lensFW language bar above the dimmed notice](./docs/screenshots/step-2.png)
+
+3. **Select the text.** Drag a box around the two sentences, then release the mouse button.
+
+   ![Selection around the departure time and arrival instructions, leaving the platform number outside](./docs/screenshots/step-3.png)
+
+4. **Wait for the translation.** The selected area shows **Translating…** while lensFW processes the text.
+
+   ![Translation in progress inside the selected area](./docs/screenshots/step-4.png)
+
+5. **Read the translation in place.** Press <kbd>Space</kbd> to switch between the original and the translation.
+
+   ![Vietnamese translation of the train notice with the Original and Copy controls below](./docs/screenshots/step-5.png)
 
 </div>
 
