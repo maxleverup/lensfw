@@ -1,5 +1,5 @@
-// D:\Codex Project\QuickLensTranslate\Installer\QuickLensSetup.cs
-// C# / .NET Framework 4.8 WinForms / Standalone QuickLensTranslate Installer & Uninstaller
+// D:\Codex Project\QuickLensTranslate\Installer\LensFwSetup.cs
+// C# / .NET Framework 4.8 WinForms / Standalone lensFW (lens For Windows) Installer
 
 using System;
 using System.Diagnostics;
@@ -12,12 +12,11 @@ using System.Threading;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-namespace QuickLensTranslateSetup
+namespace LensFwSetup
 {
     internal sealed class SetupOptions
     {
         public bool Silent;
-        public bool Uninstall;
         public bool CreateDesktopShortcut = true;
         public bool CreateStartMenuShortcut = true;
         public bool StartWithWindows = true;
@@ -26,33 +25,21 @@ namespace QuickLensTranslateSetup
         public string InstallDir = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "Programs",
-            "QuickLensTranslate");
+            "lensFW");
     }
 
     internal static class Program
     {
-        private const string AppName = "QuickLensTranslate";
+        private const string AppName = "lensFW";
         private const string AppVersion = "1.0.0";
         private const string RunRegPath = @"Software\Microsoft\Windows\CurrentVersion\Run";
-        private const string UninstallRegPath = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\QuickLensTranslate";
+        private const string UninstallRegPath = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\lensFW";
         private const string PayloadResourceName = "payload.lzma";
 
         [STAThread]
         private static int Main(string[] args)
         {
             SetupOptions opts = ParseArgs(args);
-
-            string selfName = Path.GetFileName(Assembly.GetExecutingAssembly().Location);
-            if (!opts.Uninstall && args.Length == 0 &&
-                string.Equals(selfName, "Uninstall.exe", StringComparison.OrdinalIgnoreCase))
-            {
-                opts.Uninstall = true;
-            }
-
-            if (opts.Uninstall)
-            {
-                return RunUninstall(opts);
-            }
 
             if (opts.Silent)
             {
@@ -86,11 +73,6 @@ namespace QuickLensTranslateSetup
                     string.Equals(a, "--silent", StringComparison.OrdinalIgnoreCase))
                 {
                     opts.Silent = true;
-                }
-                else if (string.Equals(a, "--uninstall", StringComparison.OrdinalIgnoreCase) ||
-                         string.Equals(a, "/UNINSTALL", StringComparison.OrdinalIgnoreCase))
-                {
-                    opts.Uninstall = true;
                 }
                 else if (string.Equals(a, "/NODESKTOP", StringComparison.OrdinalIgnoreCase))
                 {
@@ -126,7 +108,7 @@ namespace QuickLensTranslateSetup
 
         internal static void StopRunningProcesses()
         {
-            string[] names = new string[] { "QuickLensTranslate", "QuickLensTrigger" };
+            string[] names = new string[] { "lensFW", "QuickLensTranslate", "QuickLensTrigger" };
             for (int n = 0; n < names.Length; n++)
             {
                 Process[] list = Process.GetProcessesByName(names[n]);
@@ -181,6 +163,7 @@ namespace QuickLensTranslateSetup
                     throw new InvalidOperationException("Embedded setup payload (payload.lzma) was not found.");
                 }
                 bundleBytes = LzmaDecoder.DecompressAlone(resStream);
+                LzmaDecoder.BcjX86Decode(bundleBytes);
             }
 
             using (MemoryStream ms = new MemoryStream(bundleBytes, false))
@@ -228,42 +211,33 @@ namespace QuickLensTranslateSetup
                 }
             }
 
-            if (report != null) report(72, "Cleaning legacy files...");
+            if (report != null) report(75, "Cleaning legacy files...");
             CleanupLegacyDotNetFiles(installDir);
 
-            if (report != null) report(76, "Creating uninstaller...");
-            string selfExe = asm.Location;
-            string uninstallExe = Path.Combine(installDir, "Uninstall.exe");
-            if (!string.Equals(Path.GetFullPath(selfExe), Path.GetFullPath(uninstallExe), StringComparison.OrdinalIgnoreCase))
-            {
-                File.Copy(selfExe, uninstallExe, true);
-                totalBytes += new FileInfo(uninstallExe).Length;
-            }
-
-            string mainExe = Path.Combine(installDir, "QuickLensTranslate.exe");
+            string mainExe = Path.Combine(installDir, "lensFW.exe");
 
             if (report != null) report(85, "Creating shortcuts...");
             if (opts.CreateDesktopShortcut)
             {
                 string desktopLnk = Path.Combine(
                     Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),
-                    "QuickLensTranslate.lnk");
-                CreateShortcut(desktopLnk, mainExe, mainExe + ",0", installDir, "In-place screen region translator (Google Lens)");
+                    "lensFW.lnk");
+                CreateShortcut(desktopLnk, mainExe, mainExe + ",0", installDir, "lensFW (lens For Windows) — In-place screen region translator");
             }
 
             if (opts.CreateStartMenuShortcut)
             {
                 string startMenuLnk = Path.Combine(
                     Environment.GetFolderPath(Environment.SpecialFolder.Programs),
-                    "QuickLensTranslate.lnk");
-                CreateShortcut(startMenuLnk, mainExe, mainExe + ",0", installDir, "In-place screen region translator (Google Lens)");
+                    "lensFW.lnk");
+                CreateShortcut(startMenuLnk, mainExe, mainExe + ",0", installDir, "lensFW (lens For Windows) — In-place screen region translator");
             }
 
             if (!opts.NoRegistry)
             {
                 if (report != null) report(92, "Updating Windows settings...");
                 UpdateStartupRegistry(opts.StartWithWindows, mainExe);
-                WriteUninstallRegistry(installDir, mainExe, uninstallExe, totalBytes);
+                WriteUninstallRegistry(installDir, mainExe, totalBytes);
             }
 
             if (report != null) report(100, "Installation complete!");
@@ -279,177 +253,6 @@ namespace QuickLensTranslateSetup
                 using (Process p = Process.Start(psi))
                 {
                 }
-            }
-        }
-
-        private static int RunUninstall(SetupOptions opts)
-        {
-            string installDir = ResolveUninstallDir(opts);
-            if (!opts.Silent)
-            {
-                DialogResult confirm = MessageBox.Show(
-                    "Are you sure you want to uninstall QuickLensTranslate from:\n" + installDir + "?",
-                    "Uninstall " + AppName,
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Question);
-                if (confirm != DialogResult.Yes)
-                {
-                    return 0;
-                }
-            }
-
-            try
-            {
-                StopRunningProcesses();
-
-                if (!opts.NoRegistry)
-                {
-                    RemoveShortcutIfPresent(Path.Combine(
-                        Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),
-                        "QuickLensTranslate.lnk"));
-                    RemoveShortcutIfPresent(Path.Combine(
-                        Environment.GetFolderPath(Environment.SpecialFolder.Programs),
-                        "QuickLensTranslate.lnk"));
-
-                    UpdateStartupRegistry(false, string.Empty);
-                    try
-                    {
-                        Registry.CurrentUser.DeleteSubKeyTree(UninstallRegPath, false);
-                    }
-                    catch
-                    {
-                    }
-                }
-
-                if (!string.IsNullOrEmpty(installDir) && Directory.Exists(installDir))
-                {
-                    string selfPath = Path.GetFullPath(Assembly.GetExecutingAssembly().Location);
-                    string normalizedInstall = Path.GetFullPath(installDir.TrimEnd('\\', '/'));
-
-                    if (selfPath.StartsWith(normalizedInstall + "\\", StringComparison.OrdinalIgnoreCase))
-                    {
-                        TryCleanUnlockedFiles(normalizedInstall, selfPath);
-                        ProcessStartInfo psi = new ProcessStartInfo
-                        {
-                            FileName = "cmd.exe",
-                            Arguments = "/c ping 127.0.0.1 -n 3 >nul & rmdir /s /q \"" + normalizedInstall + "\"",
-                            CreateNoWindow = true,
-                            WindowStyle = ProcessWindowStyle.Hidden,
-                            UseShellExecute = false
-                        };
-                        using (Process p = Process.Start(psi))
-                        {
-                        }
-                    }
-                    else
-                    {
-                        Directory.Delete(normalizedInstall, true);
-                    }
-                }
-
-                if (!opts.Silent)
-                {
-                    MessageBox.Show(
-                        "QuickLensTranslate has been uninstalled.",
-                        AppName,
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Information);
-                }
-                return 0;
-            }
-            catch (Exception ex)
-            {
-                if (!opts.Silent)
-                {
-                    MessageBox.Show(
-                        "Uninstall failed: " + ex.Message,
-                        AppName,
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Error);
-                }
-                return 1;
-            }
-        }
-
-        private static string ResolveUninstallDir(SetupOptions opts)
-        {
-            if (opts.InstallDir != null)
-            {
-                string explicitDir = Path.GetFullPath(opts.InstallDir);
-                string defaultDir = Path.GetFullPath(Path.Combine(
-                    Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                    "Programs",
-                    "QuickLensTranslate"));
-                if (!string.Equals(explicitDir, defaultDir, StringComparison.OrdinalIgnoreCase))
-                {
-                    return explicitDir;
-                }
-            }
-
-            string selfDir = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) ?? string.Empty;
-            if (File.Exists(Path.Combine(selfDir, "QuickLensTranslate.exe")))
-            {
-                return Path.GetFullPath(selfDir);
-            }
-
-            try
-            {
-                using (RegistryKey key = Registry.CurrentUser.OpenSubKey(UninstallRegPath, false))
-                {
-                    if (key != null)
-                    {
-                        object raw = key.GetValue("InstallLocation");
-                        string loc = raw != null ? raw.ToString() : string.Empty;
-                        if (!string.IsNullOrWhiteSpace(loc))
-                        {
-                            return Path.GetFullPath(loc);
-                        }
-                    }
-                }
-            }
-            catch
-            {
-            }
-
-            return opts.InstallDir ?? selfDir;
-        }
-
-        private static void TryCleanUnlockedFiles(string rootDir, string selfPath)
-        {
-            string[] files = Directory.GetFiles(rootDir, "*", SearchOption.AllDirectories);
-            for (int i = 0; i < files.Length; i++)
-            {
-                string f = files[i];
-                if (string.Equals(Path.GetFullPath(f), selfPath, StringComparison.OrdinalIgnoreCase)) continue;
-                try { File.Delete(f); } catch { }
-            }
-
-            string[] dirs = Directory.GetDirectories(rootDir, "*", SearchOption.AllDirectories);
-            Array.Reverse(dirs);
-            for (int i = 0; i < dirs.Length; i++)
-            {
-                try
-                {
-                    if (Directory.GetFileSystemEntries(dirs[i]).Length == 0)
-                    {
-                        Directory.Delete(dirs[i], false);
-                    }
-                }
-                catch { }
-            }
-        }
-
-        private static void RemoveShortcutIfPresent(string lnkPath)
-        {
-            try
-            {
-                if (File.Exists(lnkPath))
-                {
-                    File.Delete(lnkPath);
-                }
-            }
-            catch
-            {
             }
         }
 
@@ -493,6 +296,8 @@ namespace QuickLensTranslateSetup
         {
             string[] legacyFiles = new string[]
             {
+                "Uninstall.exe",
+                "QuickLensTranslate.exe",
                 "QuickLensTranslate.dll",
                 "QuickLensTranslate.deps.json",
                 "QuickLensTranslate.runtimeconfig.json",
@@ -549,7 +354,7 @@ namespace QuickLensTranslateSetup
             }
         }
 
-        private static void WriteUninstallRegistry(string installDir, string mainExe, string uninstallExe, long totalBytes)
+        private static void WriteUninstallRegistry(string installDir, string mainExe, long totalBytes)
         {
             using (RegistryKey key = Registry.CurrentUser.CreateSubKey(UninstallRegPath))
             {
@@ -559,8 +364,8 @@ namespace QuickLensTranslateSetup
                 key.SetValue("Publisher", AppName, RegistryValueKind.String);
                 key.SetValue("InstallLocation", installDir, RegistryValueKind.String);
                 key.SetValue("DisplayIcon", mainExe + ",0", RegistryValueKind.String);
-                key.SetValue("UninstallString", "\"" + uninstallExe + "\" --uninstall", RegistryValueKind.String);
-                key.SetValue("QuietUninstallString", "\"" + uninstallExe + "\" --uninstall /S", RegistryValueKind.String);
+                key.SetValue("UninstallString", "\"" + mainExe + "\" --uninstall", RegistryValueKind.String);
+                key.SetValue("QuietUninstallString", "\"" + mainExe + "\" --uninstall /S", RegistryValueKind.String);
                 key.SetValue("EstimatedSize", (int)Math.Max(1, totalBytes / 1024), RegistryValueKind.DWord);
                 key.SetValue("NoModify", 1, RegistryValueKind.DWord);
                 key.SetValue("NoRepair", 1, RegistryValueKind.DWord);
@@ -586,7 +391,7 @@ namespace QuickLensTranslateSetup
             public SetupForm(SetupOptions opts)
             {
                 _opts = opts;
-                Text = "QuickLensTranslate Setup";
+                Text = "lensFW Setup";
                 FormBorderStyle = FormBorderStyle.FixedDialog;
                 MaximizeBox = false;
                 MinimizeBox = true;
@@ -626,7 +431,7 @@ namespace QuickLensTranslateSetup
 
                 Label titleLbl = new Label
                 {
-                    Text = "Install QuickLensTranslate",
+                    Text = "Install lensFW",
                     Font = new Font("Segoe UI", 13.5f, FontStyle.Bold),
                     ForeColor = Color.White,
                     AutoSize = true,
@@ -636,7 +441,7 @@ namespace QuickLensTranslateSetup
 
                 Label subLbl = new Label
                 {
-                    Text = "v" + AppVersion + " — In-place screen region translator (Google Lens)",
+                    Text = "v" + AppVersion + " — lens For Windows (Google Lens screen translator)",
                     Font = new Font("Segoe UI", 9.2f, FontStyle.Regular),
                     ForeColor = Color.FromArgb(148, 163, 184),
                     AutoSize = true,
@@ -701,7 +506,7 @@ namespace QuickLensTranslateSetup
 
                 _chkLaunch = new CheckBox
                 {
-                    Text = "Launch QuickLensTranslate after installation",
+                    Text = "Launch lensFW after installation",
                     Checked = _opts.LaunchAfterInstall,
                     AutoSize = true,
                     Location = new Point(24, 246)
@@ -759,11 +564,11 @@ namespace QuickLensTranslateSetup
             {
                 using (FolderBrowserDialog dlg = new FolderBrowserDialog())
                 {
-                    dlg.Description = "Select QuickLensTranslate installation folder";
+                    dlg.Description = "Select lensFW installation folder";
                     dlg.SelectedPath = _dirBox.Text;
                     if (dlg.ShowDialog(this) == DialogResult.OK && !string.IsNullOrWhiteSpace(dlg.SelectedPath))
                     {
-                        _dirBox.Text = Path.Combine(dlg.SelectedPath, "QuickLensTranslate");
+                        _dirBox.Text = Path.Combine(dlg.SelectedPath, "lensFW");
                     }
                 }
             }
@@ -823,7 +628,7 @@ namespace QuickLensTranslateSetup
             {
                 InstallSucceeded = true;
                 _progress.Value = 100;
-                _statusLabel.Text = "Installation complete! QuickLensTranslate is ready.";
+                _statusLabel.Text = "Installation complete! lensFW is ready.";
                 _installBtn.Text = "Finish";
                 _installBtn.Enabled = true;
                 _closeBtn.Enabled = false;
@@ -834,7 +639,7 @@ namespace QuickLensTranslateSetup
             {
                 SetInputsEnabled(true);
                 _statusLabel.Text = "Installation failed: " + error;
-                MessageBox.Show("Could not install QuickLensTranslate:\n" + error, AppName, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Could not install lensFW:\n" + error, AppName, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
 
             private void SetInputsEnabled(bool enabled)

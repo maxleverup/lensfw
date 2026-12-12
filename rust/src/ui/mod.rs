@@ -1,5 +1,5 @@
 // D:\Codex Project\QuickLensTranslate\rust\src\ui\mod.rs
-// Language: Rust | File: rust/src/ui/mod.rs | Runtime: Win32 Native | Target: QuickLensTranslate
+// Language: Rust | File: rust/src/ui/mod.rs | Runtime: Win32 Native | Target: lensFW
 
 pub mod d2d;
 pub mod overlay;

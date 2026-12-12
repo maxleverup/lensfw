@@ -1,4 +1,4 @@
-# .gitignore — QuickLensTranslate
+# .gitignore — lensFW (lens For Windows)
 bin/
 obj/
 rust/target/
@@ -6,6 +6,9 @@ rust/target/
 *.user
 
 # Build & release artifacts
+lensFW-Setup.exe
+lensFW-Portable.zip
+lensFW.lnk
 QuickLensTranslate-Setup.exe
 QuickLensTranslate-Portable.zip
 QuickLensTranslate.lnk

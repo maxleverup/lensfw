@@ -1,5 +1,5 @@
 // D:\Codex Project\QuickLensTranslate\rust\src\tray.rs
-// Language: Rust | File: rust/src/tray.rs | Runtime: Win32 Native | Target: QuickLensTranslate
+// Language: Rust | File: rust/src/tray.rs | Runtime: Win32 Native | Target: lensFW
 
 use crate::config::{to_wide_null, AppConfig, SUPPORTED_HOTKEYS, SUPPORTED_LANGUAGES};
 use std::thread;
@@ -85,7 +85,7 @@ impl TrayManager {
         };
 
         let tip_text = format!(
-            "QuickLensTranslate — {} [{}]",
+            "lensFW — {} [{}]",
             cfg.target_language.to_ascii_uppercase(),
             cfg.hotkey_display()
         );
@@ -321,14 +321,14 @@ pub fn show_classic_startup_notice(cfg: &AppConfig) {
     let vi = cfg.ui_is_vi();
     let hk = cfg.hotkey_display().to_string();
     thread::spawn(move || {
-        let title = to_wide_null("QuickLensTranslate");
+        let title = to_wide_null("lensFW");
         let body_str = if vi {
             format!(
-                "QuickLensTranslate đã bật trong khay hệ thống.\n\nNhấn phím tắt ({hk}) hoặc nhấp vào biểu tượng khay hệ thống để chụp và dịch vùng màn hình."
+                "lensFW đã bật trong khay hệ thống.\n\nNhấn phím tắt ({hk}) hoặc nhấp vào biểu tượng khay hệ thống để chụp và dịch vùng màn hình."
             )
         } else {
             format!(
-                "QuickLensTranslate is active in the system tray.\n\nPress ({hk}) or click the tray icon to snip and translate a screen region."
+                "lensFW is active in the system tray.\n\nPress ({hk}) or click the tray icon to snip and translate a screen region."
             )
         };
         let body = to_wide_null(&body_str);

@@ -1,5 +1,5 @@
 // D:\Codex Project\QuickLensTranslate\rust\src\ipc.rs
-// Language: Rust | File: rust/src/ipc.rs | Runtime: Win32 Native | Target: QuickLensTranslate
+// Language: Rust | File: rust/src/ipc.rs | Runtime: Win32 Native | Target: lensFW
 
 use crate::config::to_wide_null;
 use std::thread;
@@ -19,9 +19,10 @@ use windows::Win32::System::Pipes::{
 use windows::Win32::System::Threading::CreateMutexW;
 use windows::Win32::UI::WindowsAndMessaging::{PostMessageW, WM_APP};
 
-pub const PIPE_NAME: &str = r"\\.\pipe\QuickLensTranslate.Trigger.v1";
-pub const MUTEX_NAME: &str = r"Local\QuickLensTranslate.SingleInstance.Mutex";
+pub const PIPE_NAME: &str = r"\\.\pipe\lensFW.Trigger.v1";
+pub const MUTEX_NAME: &str = r"Local\lensFW.SingleInstance.Mutex";
 pub const WM_APP_TRIGGER_SNIP: u32 = WM_APP + 101;
+pub const WM_APP_EXIT: u32 = WM_APP + 105;
 
 pub struct SingleInstanceGuard {
     handle: HANDLE,
@@ -88,7 +89,7 @@ pub fn try_signal_existing_fast(command: &str) -> bool {
     let ok = unsafe { WriteFile(handle, Some(&payload), Some(&mut written), None) }.is_ok();
     if ok {
         let _ = unsafe { FlushFileBuffers(handle) };
-        if command.eq_ignore_ascii_case("PING") {
+        if command.eq_ignore_ascii_case("PING") || command.eq_ignore_ascii_case("EXIT") {
             let mut reply = [0u8; 32];
             let mut read = 0u32;
             let _ = unsafe { ReadFile(handle, Some(&mut reply), Some(&mut read), None) };
@@ -140,6 +141,14 @@ pub fn start_pipe_server(tray_hwnd_raw: usize) {
                         let mut written = 0u32;
                         let _ =
                             unsafe { WriteFile(pipe, Some(b"PONG\n"), Some(&mut written), None) };
+                        let _ = unsafe { FlushFileBuffers(pipe) };
+                    } else if cmd == "EXIT" {
+                        let _ = unsafe {
+                            PostMessageW(Some(hwnd), WM_APP_EXIT, WPARAM(0), LPARAM(0))
+                        };
+                        let mut written = 0u32;
+                        let _ =
+                            unsafe { WriteFile(pipe, Some(b"OK\n"), Some(&mut written), None) };
                         let _ = unsafe { FlushFileBuffers(pipe) };
                     } else if cmd == "TRIGGER" || cmd.is_empty() {
                         let _ = unsafe {

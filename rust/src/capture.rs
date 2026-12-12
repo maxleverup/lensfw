@@ -1,5 +1,5 @@
 // D:\Codex Project\QuickLensTranslate\rust\src\capture.rs
-// Language: Rust | File: rust/src/capture.rs | Runtime: Win32 Native | Target: QuickLensTranslate
+// Language: Rust | File: rust/src/capture.rs | Runtime: Win32 Native | Target: lensFW
 
 use std::ptr;
 use windows::core::Interface;

@@ -1,5 +1,5 @@
 // D:\Codex Project\QuickLensTranslate\rust\src\ui\toolbar.rs
-// Language: Rust | File: rust/src/ui/toolbar.rs | Runtime: Win32 Direct2D/DirectWrite | Target: QuickLensTranslate
+// Language: Rust | File: rust/src/ui/toolbar.rs | Runtime: Win32 Direct2D/DirectWrite | Target: lensFW
 
 use crate::config::{language_label, SUPPORTED_LANGUAGES};
 use crate::ui::d2d::{
@@ -234,8 +234,8 @@ impl ToolbarWindow {
         let hwnd = unsafe {
             CreateWindowExW(
                 ex_style,
-                w!("QuickLensToolbarWindow"),
-                w!("QuickLensToolbar"),
+                w!("lensFWToolbarWindow"),
+                w!("lensFWToolbar"),
                 WS_POPUP,
                 win_x,
                 win_y,
@@ -253,8 +253,8 @@ impl ToolbarWindow {
         let popup_hwnd = unsafe {
             CreateWindowExW(
                 ex_style,
-                w!("QuickLensToolbarPopup"),
-                w!("QuickLensToolbarPopup"),
+                w!("lensFWToolbarPopup"),
+                w!("lensFWToolbarPopup"),
                 WS_POPUP,
                 win_x,
                 win_y + total_h + 4,
@@ -642,14 +642,14 @@ fn register_toolbar_classes() {
             style: CS_HREDRAW | CS_VREDRAW,
             lpfnWndProc: Some(toolbar_wnd_proc),
             hInstance: hinst.into(),
-            lpszClassName: w!("QuickLensToolbarWindow"),
+            lpszClassName: w!("lensFWToolbarWindow"),
             ..Default::default()
         };
         let wc2 = WNDCLASSW {
             style: CS_HREDRAW | CS_VREDRAW,
             lpfnWndProc: Some(popup_wnd_proc),
             hInstance: hinst.into(),
-            lpszClassName: w!("QuickLensToolbarPopup"),
+            lpszClassName: w!("lensFWToolbarPopup"),
             ..Default::default()
         };
         unsafe {

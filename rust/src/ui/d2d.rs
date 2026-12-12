@@ -1,5 +1,5 @@
 // D:\Codex Project\QuickLensTranslate\rust\src\ui\d2d.rs
-// Language: Rust | File: rust/src/ui/d2d.rs | Runtime: Win32 Direct2D/DirectWrite | Target: QuickLensTranslate
+// Language: Rust | File: rust/src/ui/d2d.rs | Runtime: Win32 Direct2D/DirectWrite | Target: lensFW
 
 use crate::capture::decode_image_to_premul_bgra;
 use crate::config::to_wide_null;

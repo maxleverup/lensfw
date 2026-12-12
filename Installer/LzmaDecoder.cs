@@ -4,7 +4,7 @@
 using System;
 using System.IO;
 
-namespace QuickLensTranslateSetup
+namespace LensFwSetup
 {
     internal static class LzmaDecoder
     {
@@ -59,6 +59,77 @@ namespace QuickLensTranslateSetup
             {
                 DecodeCore(input, output, lc, lp, pb, dictSize, sizeKnown, outSize);
                 return output.ToArray();
+            }
+        }
+
+        private static readonly bool[] kMaskToAllowedStatus = { true, true, true, false, true, false, false, false };
+        private static readonly int[] kMaskToBitNumber = { 0, 1, 2, 2, 3, 3, 3, 3 };
+
+        public static void BcjX86Decode(byte[] data)
+        {
+            if (data == null || data.Length < 5) return;
+            int mask = 0;
+            int prevPos = -5;
+            int pos = 0;
+            int limit = data.Length - 5;
+
+            while (pos <= limit)
+            {
+                byte b = data[pos];
+                if (b != 0xE8 && b != 0xE9)
+                {
+                    pos++;
+                    continue;
+                }
+
+                int offset = pos - prevPos;
+                if ((offset & ~3) != 0)
+                {
+                    mask = 0;
+                }
+                else
+                {
+                    mask = (mask << (offset - 1)) & 7;
+                    if (mask != 0)
+                    {
+                        byte bIdx = data[pos + 4 - kMaskToBitNumber[mask]];
+                        if (!kMaskToAllowedStatus[mask] || bIdx == 0 || bIdx == 0xFF)
+                        {
+                            prevPos = pos;
+                            mask = ((mask << 1) + 1) & 7;
+                            pos++;
+                            continue;
+                        }
+                    }
+                }
+
+                prevPos = pos;
+                byte b4 = data[pos + 4];
+                if (b4 == 0 || b4 == 0xFF)
+                {
+                    uint src = (uint)(data[pos + 1] | (data[pos + 2] << 8) | (data[pos + 3] << 16) | (b4 << 24));
+                    uint dest;
+                    while (true)
+                    {
+                        dest = unchecked(src - (uint)(pos + 5));
+                        if (mask == 0) break;
+                        int index = kMaskToBitNumber[mask] * 8;
+                        uint chk = (dest >> (24 - index)) & 0xFF;
+                        if (chk != 0 && chk != 0xFF) break;
+                        uint bitMask = index == 0 ? 0xFFFFFFFFu : ((1u << (32 - index)) - 1u);
+                        src = dest ^ bitMask;
+                    }
+                    data[pos + 1] = (byte)(dest & 0xFF);
+                    data[pos + 2] = (byte)((dest >> 8) & 0xFF);
+                    data[pos + 3] = (byte)((dest >> 16) & 0xFF);
+                    data[pos + 4] = ((dest >> 24) & 1u) != 0 ? (byte)0xFF : (byte)0x00;
+                    pos += 5;
+                }
+                else
+                {
+                    mask = ((mask << 1) + 1) & 7;
+                    pos++;
+                }
             }
         }
 

@@ -1,5 +1,5 @@
 // D:\Codex Project\QuickLensTranslate\rust\src\ui\overlay.rs
-// Language: Rust | File: rust/src/ui/overlay.rs | Runtime: Win32 Direct2D/DirectWrite | Target: QuickLensTranslate
+// Language: Rust | File: rust/src/ui/overlay.rs | Runtime: Win32 Direct2D/DirectWrite | Target: lensFW
 
 use crate::ui::d2d::{
     color_argb, color_rgb, create_bitmap_from_encoded_bytes, create_bitmap_from_premul_bgra,
@@ -136,8 +136,8 @@ impl OverlayWindow {
         let hwnd = unsafe {
             CreateWindowExW(
                 WS_EX_LAYERED | WS_EX_TOPMOST | WS_EX_TOOLWINDOW,
-                w!("QuickLensInPlaceOverlay"),
-                w!("QuickLensOverlay"),
+                w!("lensFWInPlaceOverlay"),
+                w!("lensFWOverlay"),
                 WS_POPUP,
                 x,
                 y,
@@ -162,7 +162,7 @@ impl OverlayWindow {
         unsafe {
             let _ = SetWindowPos(hwnd, Some(HWND_TOPMOST), x, y, w, h, SWP_SHOWWINDOW);
             let _ = SetForegroundWindow(hwnd);
-            let _ = SetTimer(Some(hwnd), TIMER_ANIM_ID, 16, None);
+            let _ = SetTimer(Some(hwnd), TIMER_ANIM_ID, 33, None);
         }
 
         Ok(Self { inner })
@@ -185,7 +185,7 @@ impl OverlayWindow {
             st.hwnd
         };
         unsafe {
-            let _ = SetTimer(Some(hwnd), TIMER_ANIM_ID, 16, None);
+            let _ = SetTimer(Some(hwnd), TIMER_ANIM_ID, 33, None);
         }
     }
 
@@ -202,7 +202,7 @@ impl OverlayWindow {
             st.hwnd
         };
         unsafe {
-            let _ = SetTimer(Some(hwnd), TIMER_ANIM_ID, 16, None);
+            let _ = SetTimer(Some(hwnd), TIMER_ANIM_ID, 33, None);
         }
         Ok(())
     }
@@ -229,7 +229,7 @@ impl OverlayWindow {
             st.hwnd
         };
         unsafe {
-            let _ = SetTimer(Some(hwnd), TIMER_ANIM_ID, 16, None);
+            let _ = SetTimer(Some(hwnd), TIMER_ANIM_ID, 33, None);
         }
     }
 
@@ -514,7 +514,7 @@ fn register_overlay_class() {
             style: CS_HREDRAW | CS_VREDRAW | CS_DBLCLKS,
             lpfnWndProc: Some(overlay_wnd_proc),
             hInstance: hinst.into(),
-            lpszClassName: w!("QuickLensInPlaceOverlay"),
+            lpszClassName: w!("lensFWInPlaceOverlay"),
             ..Default::default()
         };
         unsafe {

@@ -1,5 +1,5 @@
 // D:\Codex Project\QuickLensTranslate\rust\src\ui\snip.rs
-// Language: Rust | File: rust/src/ui/snip.rs | Runtime: Win32 Direct2D/DirectWrite | Target: QuickLensTranslate
+// Language: Rust | File: rust/src/ui/snip.rs | Runtime: Win32 Direct2D/DirectWrite | Target: lensFW
 
 use crate::capture::{encode_crop_png, CapturedScreen};
 use crate::config::{language_label, SUPPORTED_LANGUAGES};
@@ -36,7 +36,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
 pub const WM_APP_SNIP_DONE: u32 = WM_APP + 103;
 pub const WM_APP_SNIP_CANCELLED: u32 = WM_APP + 104;
 
-const QUICK_LANG_CODES: &[&str] = &["vi", "en", "ja", "zh-CN"];
+const QUICK_LANG_CODES: &[&str] = &["en", "vi", "ja", "zh-CN"];
 
 #[derive(Clone, Debug)]
 pub struct SnipCompleted {
@@ -154,8 +154,8 @@ impl SnipWindow {
         let hwnd = unsafe {
             CreateWindowExW(
                 WS_EX_TOPMOST | WS_EX_TOOLWINDOW,
-                w!("QuickLensSnipWindow"),
-                w!("QuickLensTranslate Snip"),
+                w!("lensFWSnipWindow"),
+                w!("lensFW Snip"),
                 WS_POPUP,
                 vx,
                 vy,
@@ -722,7 +722,7 @@ fn register_snip_class() {
             style: CS_HREDRAW | CS_VREDRAW,
             lpfnWndProc: Some(snip_wnd_proc),
             hInstance: hinst.into(),
-            lpszClassName: w!("QuickLensSnipWindow"),
+            lpszClassName: w!("lensFWSnipWindow"),
             ..Default::default()
         };
         unsafe {

@@ -1,5 +1,5 @@
 // D:\Codex Project\QuickLensTranslate\rust\src\webview.rs
-// Language: Rust | File: rust/src/webview.rs | Runtime: Win32 Native + WebView2 COM | Target: QuickLensTranslate
+// Language: Rust | File: rust/src/webview.rs | Runtime: Win32 Native + WebView2 COM | Target: lensFW
 
 use crate::capture::normalize_to_png;
 use crate::config::{to_wide_null, wide_ptr_to_string, AppConfig};
@@ -10,9 +10,9 @@ use crate::script::{
     START_EXTRACT_TRANSLATED_IMAGE_SCRIPT, START_EXTRACT_TRANSLATED_TEXT_SCRIPT,
     TRIM_CHROME_CSS_SCRIPT,
 };
-use base64::engine::general_purpose::STANDARD as BASE64_STANDARD;
-use base64::Engine;
-use serde::Deserialize;
+use crate::tiny_codec::{
+    base64_decode, base64_encode, json_unquote, obj_bool, obj_str, obj_usize, parse_json_object,
+};
 use std::cell::RefCell;
 use std::rc::Rc;
 use std::thread;
@@ -59,61 +59,86 @@ pub struct TranslationOutput {
     pub error: Option<String>,
 }
 
-#[derive(Debug, Deserialize)]
-#[serde(rename_all = "camelCase")]
 struct ProbeResult {
-    #[serde(default)]
     url: String,
-    #[serde(default)]
     is_consent_or_captcha: bool,
-    #[serde(default)]
     has_image_input: bool,
-    #[serde(default)]
     has_blob_or_data_image: bool,
-    #[serde(default)]
     dynamic_image_count: usize,
-    #[serde(default)]
     non_input_dynamic_image_count: usize,
-    #[serde(default)]
     non_input_blob_count: usize,
-    #[serde(default)]
     canvas_count: usize,
-    #[serde(default)]
     has_switch: bool,
-    #[serde(default)]
     has_download_button: bool,
-    #[serde(default)]
     has_copy_or_download: bool,
-    #[serde(default)]
     has_clear_image: bool,
-    #[serde(default)]
     has_progress: bool,
 }
 
-#[derive(Debug, Deserialize)]
-#[serde(rename_all = "camelCase")]
+impl ProbeResult {
+    fn from_json(raw: &str) -> Option<Self> {
+        let p = parse_json_object(raw)?;
+        Some(Self {
+            url: obj_str(&p, "url").unwrap_or("").to_string(),
+            is_consent_or_captcha: obj_bool(&p, "isConsentOrCaptcha").unwrap_or(false),
+            has_image_input: obj_bool(&p, "hasImageInput").unwrap_or(false),
+            has_blob_or_data_image: obj_bool(&p, "hasBlobOrDataImage").unwrap_or(false),
+            dynamic_image_count: obj_usize(&p, "dynamicImageCount").unwrap_or(0),
+            non_input_dynamic_image_count: obj_usize(&p, "nonInputDynamicImageCount").unwrap_or(0),
+            non_input_blob_count: obj_usize(&p, "nonInputBlobCount").unwrap_or(0),
+            canvas_count: obj_usize(&p, "canvasCount").unwrap_or(0),
+            has_switch: obj_bool(&p, "hasSwitch").unwrap_or(false),
+            has_download_button: obj_bool(&p, "hasDownloadButton").unwrap_or(false),
+            has_copy_or_download: obj_bool(&p, "hasCopyOrDownload").unwrap_or(false),
+            has_clear_image: obj_bool(&p, "hasClearImage").unwrap_or(false),
+            has_progress: obj_bool(&p, "hasProgress").unwrap_or(false),
+        })
+    }
+}
+
 struct UploadResponse {
-    #[serde(default)]
     ok: bool,
-    #[serde(default)]
     reason: String,
 }
 
-#[derive(Debug, Deserialize)]
-#[serde(rename_all = "camelCase")]
+impl UploadResponse {
+    fn from_json(raw: &str) -> Option<Self> {
+        let p = parse_json_object(raw)?;
+        Some(Self {
+            ok: obj_bool(&p, "ok").unwrap_or(false),
+            reason: obj_str(&p, "reason").unwrap_or("").to_string(),
+        })
+    }
+}
+
 struct ExtractImagePayload {
     ok: bool,
-    #[serde(default)]
     data_url: String,
-    #[serde(default)]
     error: String,
 }
 
-#[derive(Debug, Deserialize)]
-#[serde(rename_all = "camelCase")]
+impl ExtractImagePayload {
+    fn from_json(raw: &str) -> Option<Self> {
+        let p = parse_json_object(raw)?;
+        Some(Self {
+            ok: obj_bool(&p, "ok").unwrap_or(false),
+            data_url: obj_str(&p, "dataUrl").unwrap_or("").to_string(),
+            error: obj_str(&p, "error").unwrap_or("").to_string(),
+        })
+    }
+}
+
 struct ExtractTextPayload {
-    #[serde(default)]
     text: String,
+}
+
+impl ExtractTextPayload {
+    fn from_json(raw: &str) -> Option<Self> {
+        let p = parse_json_object(raw)?;
+        Some(Self {
+            text: obj_str(&p, "text").unwrap_or("").to_string(),
+        })
+    }
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -191,12 +216,12 @@ impl WebViewTranslator {
         }));
 
         let raw_ptr = Rc::into_raw(inner.clone()) as isize;
-        let title = to_wide_null("QuickLensTranslate — Verification");
+        let title = to_wide_null("lensFW — Verification");
         let hinst = unsafe { GetModuleHandleW(None).unwrap_or_default() };
         let hwnd = unsafe {
             CreateWindowExW(
                 WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE | WS_EX_LAYERED,
-                w!("QuickLensWebViewHost"),
+                w!("lensFWWebViewHost"),
                 PCWSTR(title.as_ptr()),
                 WS_OVERLAPPEDWINDOW,
                 -32000,
@@ -209,7 +234,7 @@ impl WebViewTranslator {
                 Some(raw_ptr as *const core::ffi::c_void),
             )
         }
-        .map_err(|e| format!("CreateWindowExW(QuickLensWebViewHost) failed: {e}"))?;
+        .map_err(|e| format!("CreateWindowExW(lensFWWebViewHost) failed: {e}"))?;
 
         unsafe {
             let _ = SetLayeredWindowAttributes(hwnd, COLORREF(0), 0, LWA_ALPHA);
@@ -656,7 +681,7 @@ fn run_page_probe(inner_rc: &Rc<RefCell<Inner>>, wv: &ICoreWebView2, req_id: u64
             return Ok(());
         }
         let unquoted = unquote_js_result(&raw_json);
-        let Ok(probe) = serde_json::from_str::<ProbeResult>(&unquoted) else {
+        let Some(probe) = ProbeResult::from_json(&unquoted) else {
             return Ok(());
         };
 
@@ -794,7 +819,7 @@ fn perform_upload(inner_rc: &Rc<RefCell<Inner>>, wv: &ICoreWebView2, req_id: u64
         job.source_png.clone()
     };
 
-    let b64 = BASE64_STANDARD.encode(&source_png);
+    let b64 = base64_encode(&source_png);
     let upload_script = build_upload_image_script(&b64);
     let upload_w = to_wide_null(&upload_script);
 
@@ -817,7 +842,7 @@ fn perform_upload(inner_rc: &Rc<RefCell<Inner>>, wv: &ICoreWebView2, req_id: u64
             finish_with_error(&rc_ref, "Upload ExecuteScript failed".to_string());
             return Ok(());
         }
-        if let Ok(resp) = serde_json::from_str::<UploadResponse>(&raw_str) {
+        if let Some(resp) = UploadResponse::from_json(&raw_str) {
             if !resp.ok {
                 drop(st);
                 finish_with_error(
@@ -890,7 +915,7 @@ fn poll_extract_image(inner_rc: &Rc<RefCell<Inner>>, wv: &ICoreWebView2, req_id:
             return Ok(());
         }
 
-        let Ok(payload) = serde_json::from_str::<ExtractImagePayload>(&raw) else {
+        let Some(payload) = ExtractImagePayload::from_json(&raw) else {
             finish_with_error(&rc_ref, format!("Invalid extracted image JSON: {raw}"));
             return Ok(());
         };
@@ -962,7 +987,7 @@ fn poll_extract_text(inner_rc: &Rc<RefCell<Inner>>, wv: &ICoreWebView2, req_id: 
             }
             job.in_flight_script = false;
             if hr.is_ok() {
-                if let Ok(parsed) = serde_json::from_str::<ExtractTextPayload>(&raw) {
+                if let Some(parsed) = ExtractTextPayload::from_json(&raw) {
                     job.extracted_text = parsed.text;
                 }
                 job.phase = JobPhase::DecodingOffThread;
@@ -987,9 +1012,7 @@ fn decode_and_normalize_data_url(data_url: &str) -> Result<(Vec<u8>, u32, u32), 
         .find(',')
         .ok_or_else(|| "invalid data URL from Google Translate".to_string())?;
     let b64_part = data_url[comma + 1..].trim();
-    let raw_bytes = BASE64_STANDARD
-        .decode(b64_part)
-        .map_err(|e| format!("base64 decode failed: {e}"))?;
+    let raw_bytes = base64_decode(b64_part)?;
     normalize_to_png(&raw_bytes)
 }
 
@@ -1105,14 +1128,7 @@ fn finish_with_error(inner_rc: &Rc<RefCell<Inner>>, error: String) {
 }
 
 fn unquote_js_result(raw: &str) -> String {
-    let trimmed = raw.trim();
-    if trimmed == "null" || trimmed.is_empty() {
-        return String::new();
-    }
-    if let Ok(s) = serde_json::from_str::<String>(trimmed) {
-        return s;
-    }
-    trimmed.to_string()
+    json_unquote(raw)
 }
 
 fn show_host_for_verification(hwnd: HWND) {
@@ -1130,7 +1146,7 @@ fn show_host_for_verification(hwnd: HWND) {
     } else {
         (120, 80)
     };
-    let title = to_wide_null("QuickLensTranslate — Complete Google Verification");
+    let title = to_wide_null("lensFW — Complete Google Verification");
     unsafe {
         let _ = SetLayeredWindowAttributes(hwnd, COLORREF(0), 255, LWA_ALPHA);
         let _ = SetWindowTextW(hwnd, PCWSTR(title.as_ptr()));
@@ -1164,7 +1180,7 @@ fn register_host_class() {
             style: CS_HREDRAW | CS_VREDRAW,
             lpfnWndProc: Some(host_wnd_proc),
             hInstance: hinst.into(),
-            lpszClassName: w!("QuickLensWebViewHost"),
+            lpszClassName: w!("lensFWWebViewHost"),
             ..Default::default()
         };
         unsafe {

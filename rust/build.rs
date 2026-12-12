@@ -9,8 +9,8 @@ fn main() {
         let mut res = tauri_winres::WindowsResource::new();
         res.set_icon("../Assets/app.ico");
         res.set_manifest_file("../app.manifest");
-        res.set("ProductName", "QuickLensTranslate");
-        res.set("FileDescription", "QuickLensTranslate — Instant Screen Image Translator");
+        res.set("ProductName", "lensFW");
+        res.set("FileDescription", "lensFW (lens For Windows) — Instant Screen Image Translator");
         res.set("LegalCopyright", "All Rights Reserved");
         res.compile().expect("failed to compile Windows resources");
     }

@@ -1,7 +1,7 @@
 // D:\Codex Project\QuickLensTranslate\rust\src\config.rs
-// Language: Rust | File: rust/src/config.rs | Runtime: Win32 Native | Target: QuickLensTranslate
+// Language: Rust | File: rust/src/config.rs | Runtime: Win32 Native | Target: lensFW
 
-use serde::{Deserialize, Deserializer, Serialize};
+use crate::tiny_codec::{obj_bool, obj_i64, obj_str, parse_json_object, json_quote, JsonVal};
 use std::fs;
 use std::path::PathBuf;
 use windows::core::{PCWSTR, PWSTR};
@@ -35,12 +35,12 @@ pub struct LanguageOption {
 
 pub const SUPPORTED_LANGUAGES: &[LanguageOption] = &[
     LanguageOption {
-        code: "vi",
-        label: "Tiếng Việt (VI)",
-    },
-    LanguageOption {
         code: "en",
         label: "English (EN)",
+    },
+    LanguageOption {
+        code: "vi",
+        label: "Tiếng Việt (VI)",
     },
     LanguageOption {
         code: "ja",
@@ -94,7 +94,7 @@ pub fn normalize_language_code(code: &str) -> String {
             return item.code.to_string();
         }
     }
-    "vi".to_string()
+    "en".to_string()
 }
 
 pub fn language_label(code: &str) -> &'static str {
@@ -103,14 +103,14 @@ pub fn language_label(code: &str) -> &'static str {
             return item.label;
         }
     }
-    "Tiếng Việt (VI)"
+    "English (EN)"
 }
 
 pub fn normalize_ui_language(code: &str) -> String {
-    if code.trim().eq_ignore_ascii_case("en") {
-        "en".to_string()
-    } else {
+    if code.trim().eq_ignore_ascii_case("vi") {
         "vi".to_string()
+    } else {
+        "en".to_string()
     }
 }
 
@@ -139,75 +139,37 @@ pub fn hotkey_display_for_key(wpf_key: u32) -> &'static str {
     }
 }
 
-fn deserialize_hotkey_key<'de, D>(deserializer: D) -> Result<u32, D::Error>
-where
-    D: Deserializer<'de>,
-{
-    #[derive(Deserialize)]
-    #[serde(untagged)]
-    enum KeyValue {
-        Num(u32),
-        Text(String),
-    }
-
-    match Option::<KeyValue>::deserialize(deserializer)? {
-        Some(KeyValue::Num(n)) => Ok(normalize_hotkey_key(n)),
-        Some(KeyValue::Text(s)) => {
+fn parse_hotkey_key_val(val: &JsonVal) -> u32 {
+    match val {
+        JsonVal::Num(n) => normalize_hotkey_key((*n).max(0) as u32),
+        JsonVal::Str(s) => {
             let up = s.trim().to_ascii_uppercase();
-            let k = match up.as_str() {
+            match up.as_str() {
                 "Q" | "60" => WPF_KEY_Q,
                 "W" | "66" => WPF_KEY_W,
                 "R" | "61" => WPF_KEY_R,
                 _ => WPF_KEY_E,
-            };
-            Ok(k)
+            }
         }
-        None => Ok(WPF_KEY_E),
+        _ => WPF_KEY_E,
     }
 }
 
-fn default_ui_language() -> String {
-    "vi".to_string()
-}
-
-fn default_target_language() -> String {
-    "vi".to_string()
-}
-
-fn default_true() -> bool {
-    true
-}
-
-fn default_modifiers() -> u32 {
-    DEFAULT_HOTKEY_MODIFIERS
-}
-
-fn default_hotkey_key() -> u32 {
-    WPF_KEY_E
-}
-
-#[derive(Clone, Debug, Serialize, Deserialize)]
-#[serde(rename_all = "PascalCase")]
+#[derive(Clone, Debug)]
 pub struct AppConfig {
-    #[serde(default = "default_ui_language")]
     pub ui_language: String,
-    #[serde(default = "default_target_language")]
     pub target_language: String,
-    #[serde(default = "default_true")]
     pub hotkey_enabled: bool,
-    #[serde(default = "default_modifiers")]
     pub hotkey_modifiers: u32,
-    #[serde(default = "default_hotkey_key", deserialize_with = "deserialize_hotkey_key")]
     pub hotkey_key: u32,
-    #[serde(default)]
     pub start_with_windows: bool,
 }
 
 impl Default for AppConfig {
     fn default() -> Self {
         Self {
-            ui_language: default_ui_language(),
-            target_language: default_target_language(),
+            ui_language: "en".to_string(),
+            target_language: "en".to_string(),
             hotkey_enabled: true,
             hotkey_modifiers: DEFAULT_HOTKEY_MODIFIERS,
             hotkey_key: WPF_KEY_E,
@@ -221,7 +183,7 @@ impl AppConfig {
         let base = std::env::var_os("LOCALAPPDATA")
             .map(PathBuf::from)
             .unwrap_or_else(|| std::env::temp_dir());
-        base.join("QuickLensTranslate")
+        base.join("lensFW")
     }
 
     pub fn config_path() -> PathBuf {
@@ -243,7 +205,26 @@ impl AppConfig {
         let path = Self::config_path();
         if let Ok(raw) = fs::read_to_string(&path) {
             let trimmed = raw.trim_start_matches('\u{feff}');
-            if let Ok(mut cfg) = serde_json::from_str::<AppConfig>(trimmed) {
+            if let Some(pairs) = parse_json_object(trimmed) {
+                let mut cfg = Self::default();
+                if let Some(v) = obj_str(&pairs, "UiLanguage") {
+                    cfg.ui_language = v.to_string();
+                }
+                if let Some(v) = obj_str(&pairs, "TargetLanguage") {
+                    cfg.target_language = v.to_string();
+                }
+                if let Some(b) = obj_bool(&pairs, "HotkeyEnabled") {
+                    cfg.hotkey_enabled = b;
+                }
+                if let Some(n) = obj_i64(&pairs, "HotkeyModifiers") {
+                    cfg.hotkey_modifiers = n.max(0) as u32;
+                }
+                if let Some((_, hk_val)) = pairs.iter().find(|(k, _)| k == "HotkeyKey") {
+                    cfg.hotkey_key = parse_hotkey_key_val(hk_val);
+                }
+                if let Some(b) = obj_bool(&pairs, "StartWithWindows") {
+                    cfg.start_with_windows = b;
+                }
                 cfg.normalize();
                 return cfg;
             }
@@ -258,14 +239,21 @@ impl AppConfig {
         fs::create_dir_all(&dir).map_err(|e| format!("create config dir failed: {e}"))?;
         let mut copy = self.clone();
         copy.normalize();
-        let json = serde_json::to_string_pretty(&copy)
-            .map_err(|e| format!("serialize config failed: {e}"))?;
+        let json = format!(
+            "{{\n  \"UiLanguage\": {},\n  \"TargetLanguage\": {},\n  \"HotkeyEnabled\": {},\n  \"HotkeyModifiers\": {},\n  \"HotkeyKey\": {},\n  \"StartWithWindows\": {}\n}}\n",
+            json_quote(&copy.ui_language),
+            json_quote(&copy.target_language),
+            copy.hotkey_enabled,
+            copy.hotkey_modifiers,
+            copy.hotkey_key,
+            copy.start_with_windows
+        );
         fs::write(Self::config_path(), json).map_err(|e| format!("write config failed: {e}"))?;
         Ok(())
     }
 
     pub fn ui_is_vi(&self) -> bool {
-        !self.ui_language.eq_ignore_ascii_case("en")
+        self.ui_language.eq_ignore_ascii_case("vi")
     }
 
     pub fn hotkey_vk(&self) -> u32 {
@@ -298,7 +286,7 @@ pub fn apply_startup_registry(enable: bool) {
     let subkey: Vec<u16> = "Software\\Microsoft\\Windows\\CurrentVersion\\Run\0"
         .encode_utf16()
         .collect();
-    let value_name: Vec<u16> = "QuickLensTranslate\0".encode_utf16().collect();
+    let value_name: Vec<u16> = "lensFW\0".encode_utf16().collect();
 
     let mut hkey = HKEY::default();
     let status = unsafe {
@@ -339,4 +327,21 @@ pub fn wide_ptr_to_string(ptr: PWSTR) -> String {
         return String::new();
     }
     unsafe { ptr.to_string().unwrap_or_default() }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn defaults_and_fallbacks_are_english() {
+        let cfg = AppConfig::default();
+        assert_eq!(cfg.ui_language, "en");
+        assert_eq!(cfg.target_language, "en");
+        assert!(!cfg.ui_is_vi());
+        assert_eq!(normalize_ui_language(""), "en");
+        assert_eq!(normalize_ui_language("vi"), "vi");
+        assert_eq!(normalize_language_code("invalid"), "en");
+        assert_eq!(language_label("invalid"), "English (EN)");
+    }
 }

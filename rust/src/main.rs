@@ -1,5 +1,5 @@
 // D:\Codex Project\QuickLensTranslate\rust\src\main.rs
-// Language: Rust | File: rust/src/main.rs | Runtime: Win32 Native + Direct2D | Target: QuickLensTranslate
+// Language: Rust | File: rust/src/main.rs | Runtime: Win32 Native + Direct2D | Target: lensFW
 
 #![windows_subsystem = "windows"]
 
@@ -7,15 +7,19 @@ mod capture;
 mod config;
 mod ipc;
 mod script;
+mod tiny_codec;
 mod tray;
 mod ui;
+mod uninstall;
 mod webview;
 
 use crate::capture::{capture_virtual_screen, synthetic_test_screen};
 use crate::config::{apply_startup_registry, normalize_language_code, to_wide_null, AppConfig};
 use crate::ipc::{
-    start_pipe_server, try_signal_existing_fast, SingleInstanceGuard, WM_APP_TRIGGER_SNIP,
+    start_pipe_server, try_signal_existing_fast, SingleInstanceGuard, WM_APP_EXIT,
+    WM_APP_TRIGGER_SNIP,
 };
+use crate::tiny_codec::json_quote;
 use crate::tray::{
     show_classic_startup_notice, show_context_menu, TrayManager, TrayMenuAction, HOTKEY_ID,
     WM_APP_TRAY_ICON,
@@ -30,7 +34,6 @@ use crate::ui::toolbar::{
     WM_APP_TB_TOGGLE_ORIG,
 };
 use crate::webview::WebViewTranslator;
-use serde::Serialize;
 use std::cell::RefCell;
 use std::fs;
 use std::path::PathBuf;
@@ -61,8 +64,6 @@ const CF_UNICODETEXT_VAL: u32 = 13;
 static TASKBAR_CREATED_MSG: AtomicU32 = AtomicU32::new(0);
 static ALLOW_SYNTHETIC_CAPTURE: AtomicBool = AtomicBool::new(false);
 
-#[derive(Serialize)]
-#[serde(rename_all = "PascalCase")]
 struct TestImageReport {
     success: bool,
     status: String,
@@ -78,6 +79,20 @@ struct TestImageReport {
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
+
+    if args
+        .iter()
+        .any(|a| a.eq_ignore_ascii_case("--uninstall") || a.eq_ignore_ascii_case("/UNINSTALL"))
+    {
+        let silent = args
+            .iter()
+            .any(|a| a.eq_ignore_ascii_case("/S") || a.eq_ignore_ascii_case("--silent"));
+        let code = uninstall::run_uninstall(silent);
+        if code != 0 {
+            std::process::exit(code);
+        }
+        return;
+    }
 
     if args.iter().any(|a| a.eq_ignore_ascii_case("--ping-pipe")) {
         let ok = try_signal_existing_fast("PING");
@@ -126,7 +141,7 @@ fn main() {
 
 fn run_cli_test(args: &[String]) -> i32 {
     let mut test_image: Option<PathBuf> = None;
-    let mut lang = "vi".to_string();
+    let mut lang = "en".to_string();
     let mut test_out: Option<PathBuf> = None;
     let mut test_png_out: Option<PathBuf> = None;
     let mut timeout_secs: u64 = 35;
@@ -255,9 +270,24 @@ fn write_test_report(path: Option<&PathBuf>, report: TestImageReport) {
         if let Some(parent) = p.parent() {
             let _ = fs::create_dir_all(parent);
         }
-        if let Ok(json) = serde_json::to_string_pretty(&report) {
-            let _ = fs::write(p, json);
-        }
+        let err_json = match report.error.as_deref() {
+            Some(e) => json_quote(e),
+            None => "null".to_string(),
+        };
+        let json = format!(
+            "{{\n  \"Success\": {},\n  \"Status\": {},\n  \"TargetLanguage\": {},\n  \"TranslatedPngLength\": {},\n  \"TranslatedWidth\": {},\n  \"TranslatedHeight\": {},\n  \"WebviewVisible\": {},\n  \"ExtractedText\": {},\n  \"PageUrl\": {},\n  \"Error\": {}\n}}\n",
+            report.success,
+            json_quote(&report.status),
+            json_quote(&report.target_language),
+            report.translated_png_length,
+            report.translated_width,
+            report.translated_height,
+            report.webview_visible,
+            json_quote(&report.extracted_text),
+            json_quote(&report.page_url),
+            err_json
+        );
+        let _ = fs::write(p, json);
     }
 }
 
@@ -294,8 +324,8 @@ fn run_tray_daemon(background: bool) -> i32 {
     let hwnd = unsafe {
         CreateWindowExW(
             Default::default(),
-            w!("QuickLensControllerWindow"),
-            w!("QuickLensController"),
+            w!("lensFWControllerWindow"),
+            w!("lensFWController"),
             Default::default(),
             0,
             0,
@@ -772,7 +802,7 @@ fn register_controller_class() {
         let wc = WNDCLASSW {
             lpfnWndProc: Some(controller_wnd_proc),
             hInstance: hinst.into(),
-            lpszClassName: w!("QuickLensControllerWindow"),
+            lpszClassName: w!("lensFWControllerWindow"),
             ..Default::default()
         };
         unsafe {
@@ -885,6 +915,15 @@ unsafe extern "system" fn controller_wnd_proc(
                 dismiss_active_session(&keep);
                 return LRESULT(0);
             }
+            WM_APP_EXIT => {
+                dismiss_active_session(&keep);
+                let old_snip = keep.try_borrow_mut().ok().and_then(|mut c| c.snip.take());
+                if let Some(snip) = old_snip {
+                    snip.close();
+                }
+                PostQuitMessage(0);
+                return LRESULT(0);
+            }
             WM_DESTROY => {
                 let _ = Rc::from_raw(ptr);
                 SetWindowLongPtrW(hwnd, GWLP_USERDATA, 0);
@@ -915,14 +954,14 @@ fn create_simple_notify_window() -> HWND {
     let wc = WNDCLASSW {
         lpfnWndProc: Some(simple_notify_wnd_proc),
         hInstance: hinst.into(),
-        lpszClassName: w!("QuickLensTestNotify"),
+        lpszClassName: w!("lensFWTestNotify"),
         ..Default::default()
     };
     unsafe {
         RegisterClassW(&wc);
         CreateWindowExW(
             Default::default(),
-            w!("QuickLensTestNotify"),
+            w!("lensFWTestNotify"),
             w!(""),
             Default::default(),
             0,

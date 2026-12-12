@@ -1,5 +1,5 @@
 // D:\Codex Project\QuickLensTranslate\rust\src\script.rs
-// Language: Rust | File: rust/src/script.rs | Runtime: Win32 Native | Target: QuickLensTranslate
+// Language: Rust | File: rust/src/script.rs | Runtime: Win32 Native | Target: lensFW
 
 pub fn build_translate_url(target_language: &str) -> String {
     let encoded: String = target_language
@@ -328,7 +328,7 @@ pub const CLEAR_EXISTING_IMAGE_SCRIPT: &str = r#"
 "#;
 
 pub fn build_upload_image_script(base64_png: &str) -> String {
-    let b64_json = serde_json::to_string(base64_png).unwrap_or_else(|_| "\"\"".to_string());
+    let b64_json = crate::tiny_codec::json_quote(base64_png);
     format!(
         r#"
 (() => {{

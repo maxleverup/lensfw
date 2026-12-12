@@ -1,13 +1,16 @@
 <div align="center">
 
-<img src="../Assets/icon-128.png" alt="QuickLensTranslate" width="84"/>
+<img src="../Assets/icon-128.png" alt="lensFW" width="84"/>
+
+# lensFW
+*(lens For Windows)*
 
 [English](../README.md) · **Tiếng Việt**
 
 **Phần mềm dịch màn hình chỉ với... 0.25 MB!**  
 *Nhẹ hơn cả một tấm ảnh meme gửi qua Zalo, ăn ít RAM hơn một tab trình duyệt trống.*
 
-![Windows 10/11](https://img.shields.io/badge/windows-10%20%7C%2011%20x64-0078d4) [![Release v1.0.0](https://img.shields.io/badge/release-v1.0.0-brightgreen)](https://github.com/maxleverup/quick-lens-translate/releases/tag/v1.0.0) [![Setup Size](https://img.shields.io/badge/setup-257.5%20KB-0ea5e9)](https://github.com/maxleverup/quick-lens-translate/releases/tag/v1.0.0) [![License: All Rights Reserved](https://img.shields.io/badge/license-All%20Rights%20Reserved-red)](../LICENSE) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Ủng%20hộ-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/maxleverup2)
+![Windows 10/11](https://img.shields.io/badge/windows-10%20%7C%2011%20x64-0078d4) [![Release v1.0.0](https://img.shields.io/badge/release-v1.0.0-brightgreen)](https://github.com/maxleverup/lensfw/releases/tag/v1.0.0) [![Setup Size](https://img.shields.io/badge/setup-210.0%20KB-0ea5e9)](https://github.com/maxleverup/lensfw/releases/tag/v1.0.0) [![License: All Rights Reserved](https://img.shields.io/badge/license-All%20Rights%20Reserved-red)](../LICENSE) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Ủng%20hộ-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/maxleverup2)
 
 ### Tính năng chính
 
@@ -25,61 +28,22 @@
 
 <div align="left">
 
-<table>
-  <thead>
-    <tr><th align="left">Bước 1 — Ở giao diện muốn dịch, ấn tổ hợp phím tắt</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><img src="./screenshots/step-1.png" alt="Bước 1 — Ấn tổ hợp phím tắt" width="100%"/></td></tr>
-  </tbody>
-</table>
-
-<table>
-  <thead>
-    <tr><th align="left">Bước 2 — Màn hình hiện lớp phủ chờ chọn vùng dịch</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><img src="./screenshots/step-2.png" alt="Bước 2 — Lớp phủ chờ chọn vùng dịch" width="100%"/></td></tr>
-  </tbody>
-</table>
-
-<table>
-  <thead>
-    <tr><th align="left">Bước 3 — Sử dụng chuột để kéo chọn khu vực muốn dịch</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><img src="./screenshots/step-3.png" alt="Bước 3 — Kéo chọn khu vực muốn dịch" width="100%"/></td></tr>
-  </tbody>
-</table>
-
-<table>
-  <thead>
-    <tr><th align="left">Bước 4 — Chờ vài giây để dịch</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><img src="./screenshots/step-4.png" alt="Bước 4 — Đang dịch" width="100%"/></td></tr>
-  </tbody>
-</table>
-
-<table>
-  <thead>
-    <tr><th align="left">Bước 5 — Hoàn thành</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><img src="./screenshots/step-5.png" alt="Bước 5 — Hoàn thành" width="100%"/></td></tr>
-  </tbody>
-</table>
+1. **Bước 1** — Ở giao diện muốn dịch, ấn tổ hợp phím tắt (`Ctrl+Shift+E`).
+2. **Bước 2** — Màn hình hiện lớp phủ chờ chọn vùng dịch.
+3. **Bước 3** — Sử dụng chuột để kéo chọn khu vực muốn dịch.
+4. **Bước 4** — Chờ vài giây để dịch.
+5. **Bước 5** — Hoàn thành.
 
 </div>
 
 ### Tải xuống
 
-Tải bản mới nhất tại **[GitHub Releases](https://github.com/maxleverup/quick-lens-translate/releases/tag/v1.0.0)**:
+Tải bản mới nhất tại **[GitHub Releases](https://github.com/maxleverup/lensfw/releases/tag/v1.0.0)**:
 
 <div align="left">
 
--   **Bộ cài đặt:** [`QuickLensTranslate-Setup.exe`](https://github.com/maxleverup/quick-lens-translate/releases/download/v1.0.0/QuickLensTranslate-Setup.exe) (`257.5 KB`)
--   **Bản Portable:** [`QuickLensTranslate-Portable.zip`](https://github.com/maxleverup/quick-lens-translate/releases/download/v1.0.0/QuickLensTranslate-Portable.zip) (`233.5 KB`)
+-   **Bộ cài đặt:** [`lensFW-Setup.exe`](https://github.com/maxleverup/lensfw/releases/download/v1.0.0/lensFW-Setup.exe) (`210.0 KB`)
+-   **Bản Portable:** [`lensFW-Portable.zip`](https://github.com/maxleverup/lensfw/releases/download/v1.0.0/lensFW-Portable.zip) (`213.5 KB`)
 
 Yêu cầu Windows 10/11 (x64) với Microsoft Edge WebView2 có sẵn — không cần cài thêm .NET.
 
