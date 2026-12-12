@@ -43,7 +43,7 @@ public sealed class AppConfig
     public string TargetLanguage { get; set; } = "vi";
     public bool HotkeyEnabled { get; set; } = true;
     public ModifierKeys HotkeyModifiers { get; set; } = ModifierKeys.Control | ModifierKeys.Shift;
-    public Key HotkeyKey { get; set; } = Key.Q;
+    public Key HotkeyKey { get; set; } = Key.E;
     public bool StartWithWindows { get; set; } = false;
 
     public static string DataDirectory =>
@@ -87,7 +87,7 @@ public sealed class AppConfig
                     }
                     if (!IsSupportedHotkeyKey(cfg.HotkeyKey))
                     {
-                        cfg.HotkeyKey = Key.Q;
+                        cfg.HotkeyKey = Key.E;
                         migrated = true;
                     }
                     cfg.StartWithWindows = ReadStartupRegistryFlag();
@@ -135,7 +135,7 @@ public sealed class AppConfig
     public static string FormatHotkeyLabel(Key key) => $"Ctrl+Shift+{key}";
 
     [System.Text.Json.Serialization.JsonIgnore]
-    public string CurrentHotkeyLabel => FormatHotkeyLabel(IsSupportedHotkeyKey(HotkeyKey) ? HotkeyKey : Key.Q);
+    public string CurrentHotkeyLabel => FormatHotkeyLabel(IsSupportedHotkeyKey(HotkeyKey) ? HotkeyKey : Key.E);
 
     public static bool IsSupportedUiLanguage(string? code) =>
         string.Equals(code, "vi", StringComparison.OrdinalIgnoreCase) ||

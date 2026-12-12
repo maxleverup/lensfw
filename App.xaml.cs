@@ -332,7 +332,7 @@ public partial class App : Application
     {
         if (!AppConfig.IsSupportedHotkeyKey(key)) return;
         bool prevEnabled = _config.HotkeyEnabled;
-        Key prevKey = AppConfig.IsSupportedHotkeyKey(_config.HotkeyKey) ? _config.HotkeyKey : Key.Q;
+        Key prevKey = AppConfig.IsSupportedHotkeyKey(_config.HotkeyKey) ? _config.HotkeyKey : Key.E;
         bool registered = _hotkey?.Register(ModifierKeys.Control | ModifierKeys.Shift, key) ?? false;
         if (!registered)
         {

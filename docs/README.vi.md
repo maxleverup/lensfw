@@ -6,14 +6,14 @@
 
 **Tiện ích dịch vùng màn hình siêu nhẹ cho Windows, phủ trực tiếp bản dịch 1:1 ngay lên chữ gốc.**
 
-![Windows 10/11](https://img.shields.io/badge/windows-10%20%7C%2011%20x64-0078d4) [![Release v1.0.0](https://img.shields.io/badge/release-v1.0.0-brightgreen)](https://github.com/maxleverup/quick-lens-translate/releases/tag/v1.0.0) [![Setup Size](https://img.shields.io/badge/setup-347.5%20KB-0ea5e9)](https://github.com/maxleverup/quick-lens-translate/releases/tag/v1.0.0) [![License: All Rights Reserved](https://img.shields.io/badge/license-All%20Rights%20Reserved-red)](../LICENSE) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Ủng%20hộ-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/maxleverup2)
+![Windows 10/11](https://img.shields.io/badge/windows-10%20%7C%2011%20x64-0078d4) [![Release v1.0.0](https://img.shields.io/badge/release-v1.0.0-brightgreen)](https://github.com/maxleverup/quick-lens-translate/releases/tag/v1.0.0) [![Setup Size](https://img.shields.io/badge/setup-347.0%20KB-0ea5e9)](https://github.com/maxleverup/quick-lens-translate/releases/tag/v1.0.0) [![License: All Rights Reserved](https://img.shields.io/badge/license-All%20Rights%20Reserved-red)](../LICENSE) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Ủng%20hộ-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/maxleverup2)
 
 ### Tính năng chính
 
 <div align="left">
 
 -   **Dịch đè tại chỗ 1:1:** kéo chọn vùng bất kỳ để dịch và đè chữ ngay trên màn hình — không bật trang web Google Dịch.
--   **Kích hoạt nhanh:** mở từ khay hệ thống, icon ghim Taskbar hoặc chọn phím tắt toàn cục (`Ctrl+Shift+Q / W / E / R`).
+-   **Kích hoạt nhanh:** mở từ khay hệ thống, icon ghim Taskbar hoặc chọn phím tắt toàn cục (mặc định `Ctrl+Shift+E`, tùy chọn `Ctrl+Shift+Q / W / E / R`).
 -   **Hơn 100 ngôn ngữ nguồn:** tự nhận diện ngôn ngữ và dịch sang Tiếng Việt, Anh, Nhật, Trung, Hàn, v.v.
 -   **Thanh điều khiển gọn nhẹ:** đổi ngôn ngữ dịch tại chỗ, bật/tắt **Gốc / Dịch** (`Space`) hoặc **Chép** chữ (`Ctrl+C`).
 -   **Hỗ trợ 2 ngôn ngữ:** chuyển đổi giao diện giữa **English** và **Tiếng Việt** ngay trong menu khay hệ thống.
@@ -77,8 +77,8 @@ Tải bản mới nhất tại **[GitHub Releases](https://github.com/maxleverup
 
 <div align="left">
 
--   **Bộ cài đặt:** [`QuickLensTranslate-Setup.exe`](https://github.com/maxleverup/quick-lens-translate/releases/download/v1.0.0/QuickLensTranslate-Setup.exe) (`347.5 KB`)
--   **Bản Portable:** [`QuickLensTranslate-Portable.zip`](https://github.com/maxleverup/quick-lens-translate/releases/download/v1.0.0/QuickLensTranslate-Portable.zip) (`410.2 KB`)
+-   **Bộ cài đặt:** [`QuickLensTranslate-Setup.exe`](https://github.com/maxleverup/quick-lens-translate/releases/download/v1.0.0/QuickLensTranslate-Setup.exe) (`347.0 KB`)
+-   **Bản Portable:** [`QuickLensTranslate-Portable.zip`](https://github.com/maxleverup/quick-lens-translate/releases/download/v1.0.0/QuickLensTranslate-Portable.zip) (`410.4 KB`)
 
 Yêu cầu Windows 10/11 (x64) và [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/8.0).
 
