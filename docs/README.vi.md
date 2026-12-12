@@ -6,7 +6,7 @@
 
 **[QuickLensTranslate](https://github.com/maxleverup/quick-lens-translate) là tiện ích dịch vùng màn hình siêu nhẹ cho Windows, lấy ảnh dịch đè chữ từ Google Lens phủ trực tiếp 1:1 ngay lên màn hình.**
 
-![Windows 10/11](https://img.shields.io/badge/windows-10%20%7C%2011%20x64-0078d4) [![Release v1.0.0](https://img.shields.io/badge/release-v1.0.0-brightgreen)](https://github.com/maxleverup/quick-lens-translate/releases/tag/v1.0.0) [![Setup Size](https://img.shields.io/badge/setup-347.5%20KB-0ea5e9)](https://github.com/maxleverup/quick-lens-translate/releases/tag/v1.0.0) [![License: Unlicense](https://img.shields.io/badge/license-Unlicense-lightgrey)](../LICENSE)
+![Windows 10/11](https://img.shields.io/badge/windows-10%20%7C%2011%20x64-0078d4) [![Release v1.0.0](https://img.shields.io/badge/release-v1.0.0-brightgreen)](https://github.com/maxleverup/quick-lens-translate/releases/tag/v1.0.0) [![Setup Size](https://img.shields.io/badge/setup-347.5%20KB-0ea5e9)](https://github.com/maxleverup/quick-lens-translate/releases/tag/v1.0.0) [![License: Unlicense](https://img.shields.io/badge/license-Unlicense-lightgrey)](../LICENSE) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Ủng%20hộ-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/maxleverup2)
 
 ### Tính năng chính
 
