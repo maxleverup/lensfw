@@ -1,0 +1,15 @@
+# .gitignore — QuickLensTranslate
+bin/
+obj/
+.vs/
+*.user
+
+# Build & release artifacts
+QuickLensTranslate-Setup.exe
+QuickLensTranslate-Portable.zip
+QuickLensTranslate.lnk
+*.log
+
+# OS metadata
+.DS_Store
+Thumbs.db

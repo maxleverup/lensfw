@@ -1,0 +1,107 @@
+<Window x:Class="QuickLensTranslate.InPlaceOverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None"
+        WindowStartupLocation="Manual"
+        ResizeMode="NoResize"
+        AllowsTransparency="False"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="True"
+        Background="#0F172A"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True">
+    <Grid x:Name="RootGrid" ClipToBounds="True">
+        <!-- Layer 0: Original cropped screenshot (exact 0..W, 0..H, 0px offset) -->
+        <Image x:Name="OriginalImage"
+               Stretch="Fill"
+               RenderOptions.BitmapScalingMode="HighQuality" />
+
+        <!-- Layer 1: Translated Google-inpainted image (exact 0..W, 0..H, fades in over original) -->
+        <Image x:Name="TranslatedImage"
+               Stretch="Fill"
+               Opacity="0"
+               RenderOptions.BitmapScalingMode="HighQuality" />
+
+        <!-- Layer 2: Lens scanning shimmer while translating -->
+        <Grid x:Name="LoadingOverlay" IsHitTestVisible="False">
+            <Rectangle Fill="#36090E1A" />
+            <Rectangle x:Name="ShimmerRect">
+                <Rectangle.Fill>
+                    <LinearGradientBrush StartPoint="0,0.35" EndPoint="1,0.65">
+                        <LinearGradientBrush.RelativeTransform>
+                            <TranslateTransform x:Name="ShimmerTranslate" X="-1.2" />
+                        </LinearGradientBrush.RelativeTransform>
+                        <GradientStop Color="#0038BDF8" Offset="0.00" />
+                        <GradientStop Color="#2E38BDF8" Offset="0.35" />
+                        <GradientStop Color="#6ABAE6FD" Offset="0.50" />
+                        <GradientStop Color="#2E38BDF8" Offset="0.65" />
+                        <GradientStop Color="#0038BDF8" Offset="1.00" />
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+
+            <!-- Centered compact status badge (auto-collapsed on tiny snips) -->
+            <Border x:Name="LoadingBadge"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Background="#E60F172A"
+                    BorderBrush="#7738BDF8"
+                    BorderThickness="1"
+                    CornerRadius="12"
+                    Padding="10,4">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse Width="7" Height="7" Fill="#38BDF8" Margin="0,0,7,0" VerticalAlignment="Center" />
+                    <TextBlock x:Name="LoadingBadgeText"
+                               Text="Đang dịch..."
+                               Foreground="#E2E8F0"
+                               FontFamily="Segoe UI"
+                               FontSize="11.5"
+                               FontWeight="SemiBold"
+                               VerticalAlignment="Center" />
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Layer 3: Compact error overlay with Retry -->
+        <Grid x:Name="ErrorOverlay"
+              Visibility="Collapsed"
+              Background="#CC0F172A">
+            <StackPanel HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Margin="8">
+                <TextBlock x:Name="ErrorMessageText"
+                           Text="Không thể dịch vùng này"
+                           Foreground="#FCA5A5"
+                           FontFamily="Segoe UI"
+                           FontSize="12"
+                           FontWeight="SemiBold"
+                           TextWrapping="Wrap"
+                           TextAlignment="Center"
+                           MaxWidth="300"
+                           Margin="0,0,0,8" />
+                <Button x:Name="RetryButton"
+                        Content="Thử lại"
+                        HorizontalAlignment="Center"
+                        Height="26"
+                        Padding="12,0"
+                        Background="#0284C7"
+                        Foreground="White"
+                        BorderBrush="#38BDF8"
+                        BorderThickness="1"
+                        FontFamily="Segoe UI"
+                        FontSize="11.5"
+                        FontWeight="SemiBold"
+                        Cursor="Hand"
+                        Click="RetryButton_Click" />
+            </StackPanel>
+        </Grid>
+
+        <!-- Layer 4: Subtle edge accent frame drawn ON TOP of edges (0px pixel shift!) -->
+        <Border x:Name="AccentBorder"
+                BorderBrush="#9938BDF8"
+                BorderThickness="1"
+                Background="Transparent"
+                IsHitTestVisible="False" />
+    </Grid>
+</Window>
