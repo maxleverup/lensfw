@@ -13,6 +13,8 @@
 
 ![Windows 10/11](https://img.shields.io/badge/windows-10%20%7C%2011%20x64-0078d4) [![Release v1.0.0](https://img.shields.io/badge/release-v1.0.0-brightgreen)](https://github.com/maxleverup/lensfw/releases/tag/v1.0.0) [![Setup Size](https://img.shields.io/badge/setup-210.0%20KB-0ea5e9)](https://github.com/maxleverup/lensfw/releases/tag/v1.0.0) [![License: All Rights Reserved](https://img.shields.io/badge/license-All%20Rights%20Reserved-red)](../LICENSE) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Ủng%20hộ-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/maxleverup2)
 
+**[Tải video giới thiệu](https://github.com/maxleverup/lensfw/releases/download/v1.0.0/lensFW-v3.mp4)** · 1:26 · MP4 · 1080p · 14,4 MB
+
 ### Tính năng chính
 
 <div align="left">
